@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+data/live/
+.pip.log
+.api_boot.log
+_tmp/

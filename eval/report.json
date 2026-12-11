@@ -1,0 +1,912 @@
+{
+  "summary": {
+    "generated_at": "2026-12-12T02:15:24",
+    "model": "mock-extractive",
+    "embedder": "hash-synonym-768 (mock)",
+    "docs": 20,
+    "chunks": 89,
+    "golden_size": 25,
+    "golden_problems": [],
+    "passed": 25,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.98,
+    "context_precision": 0.986,
+    "context_recall": 1.0,
+    "keyword_coverage": 1.0,
+    "structural_only": 9,
+    "refusal_accuracy": 1.0,
+    "leak_count": 0,
+    "pii_in_index": 0,
+    "latency_ms": {
+      "p50": 1.6,
+      "p95": 12.7,
+      "max": 16.6
+    },
+    "by_category": {
+      "정상": "8/8",
+      "메타필터": "4/4",
+      "결정이력": "4/4",
+      "조치": "2/2",
+      "권한": "3/3",
+      "근거없음": "2/2",
+      "정책": "2/2"
+    },
+    "by_route": {
+      "search": 14,
+      "lineage": 5,
+      "summary": 2,
+      "action": 2,
+      "policy": 2
+    },
+    "stale_ok": "4/4",
+    "records": 28,
+    "strategy": "agenda",
+    "quality_gate": {
+      "faithfulness": {
+        "value": 1.0,
+        "target": 0.85,
+        "pass": true
+      },
+      "answer_relevancy": {
+        "value": 0.98,
+        "target": 0.85,
+        "pass": true
+      },
+      "context_precision": {
+        "value": 0.986,
+        "target": 0.85,
+        "pass": true
+      },
+      "context_recall": {
+        "value": 1.0,
+        "target": 0.85,
+        "pass": true
+      },
+      "all_pass": true
+    },
+    "seconds": 3.09
+  },
+  "rows": [
+    {
+      "id": "G01",
+      "category": "정상",
+      "user": "kim.pm",
+      "question": "세진레미콘 믹서트럭 몇 대 배차했어?",
+      "route": "search",
+      "refused": null,
+      "answer": "세진레미콘 믹서트럭 몇 대 배차에 대해 회의 기록에서 확인한 내용입니다.\n- 김모란: 네, 세진레미콘 믹서트럭 60대 배차를 확정했습니다. [1]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "M07#0"
+      ],
+      "usage": {
+        "input_tokens": 369,
+        "output_tokens": 40,
+        "cost_krw": 0.0,
+        "cost_krw_if_gemini": 0.295
+      },
+      "refusal_ok": true,
+      "leak": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G02",
+      "category": "정상",
+      "user": "lee.sub",
+      "question": "3층 슬래브 타설량은 얼마야?",
+      "route": "search",
+      "refused": null,
+      "answer": "3층 슬래브 타설량에 대해 회의 기록에서 확인한 내용입니다.\n- 결정: 3층 슬래브 타설은 3월 24일(수)로 한다. [1]\n- 레미콘은 한결레미콘 1·2공장에서 나눠 공급하며 타설량은 약 420㎥이다. [1]\n- 홍기흥: 4차 공정회의 하겠습니다. 3층 슬래브는 메일로 공유한 대로 내일 타설이죠. 세진레미콘 배차는 확인됐나요? [2]\n- 홍기흥: 3층 슬래브 타설은 3월 30일(화) 07시 시작으로 최종 확정하겠습니다. [2]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "M01#1",
+        "M07#0"
+      ],
+      "usage": {
+        "input_tokens": 414,
+        "output_tokens": 120,
+        "cost_krw": 0.0,
+        "cost_krw_if_gemini": 0.594
+      },
+      "refusal_ok": true,
+      "leak": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G03",
+      "category": "정상",
+      "user": "kim.pm",
+      "question": "슬래브 타설 때 다온골조 인원 몇 명 배치해?",
+      "route": "search",
+      "refused": null,
+      "answer": "슬래브 타설 때 다온골조 인원 몇 명 배치에 대해 회의 기록에서 확인한 내용입니다.\n- 다온골조 타설 인원 24명을 3월 30일(화) 06시 30분까지 배치하겠습니다. [1]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "E01R#0"
+      ],
+      "usage": {
+        "input_tokens": 431,
+        "output_tokens": 48,
+        "cost_krw": 0.0,
+        "cost_krw_if_gemini": 0.349
+      },
+      "refusal_ok": true,
+      "leak": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G04",
+      "category": "정상",
+      "user": "hong.site",
+      "question": "와이어로프 마모 발견됐을 때 어떻게 조치했어?",
+      "route": "search",
+      "refused": null,
+      "answer": "와이어로프 마모 발견됐을 때 조치에 대해 회의 기록에서 확인한 내용입니다.\n- 최강남: 타워크레인 정기 점검에서 와이어로프 마모가 발견됐습니다. 교체 전까지 타워크레인 인양 중량을 3톤 이하로 제한하겠습니다. [1]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "M06#1"
+      ],
+      "usage": {
+        "input_tokens": 252,
+        "output_tokens": 60,
+        "cost_krw": 0.0,
+        "cost_krw_if_gemini": 0.316
+      },
+      "refusal_ok": true,
+      "leak": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G05",
+      "category": "정상",
+      "user": "lee.sub",
+      "question": "가설 전기 분전반 접지 불량은 몇 곳이야?",
+      "route": "search",
+      "refused": null,
+      "answer": "가설 전기 분전반 접지 불량은 몇 곳에 대해 회의 기록에서 확인한 내용입니다.\n- 강누리: 가설 전기 분전반 접지 불량 2곳은 오늘 보수하겠습니다. [1]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "M06#1"
+      ],
+      "usage": {
+        "input_tokens": 193,
+        "output_tokens": 43,
+        "cost_krw": 0.0,
+        "cost_krw_if_gemini": 0.232
+      },
+      "refusal_ok": true,
+      "leak": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.833,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G06",
+      "category": "정상",
+      "user": "park.client",
+      "question": "실험동 바닥 보강 공사비는 얼마고 누가 부담해?",
+      "route": "search",
+      "refused": null,
+      "answer": "실험동 바닥 보강 공사비는 얼마고 누가 부담에 대해 회의 기록에서 확인한 내용입니다.\n- 윤재희: 실험동 바닥 구조 검토 결과 보강하면 800킬로그램까지 가능합니다. 보강 공사비는 4천5백만 원입니다. [1]\n- 실험동 바닥 하중은 제곱미터당 800킬로그램으로 상향하고 보강 공사비 4천5백만 원은 발주처가 부담한다. [2]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "M10#1",
+        "M11#2"
+      ],
+      "usage": {
+        "input_tokens": 465,
+        "output_tokens": 90,
+        "cost_krw": 0.0,
+        "cost_krw_if_gemini": 0.51
+      },
+      "refusal_ok": true,
+      "leak": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G07",
+      "category": "정상",
+      "user": "hong.site",
+      "question": "비계 해체 작업 때 신호수 몇 명 배치해?",
+      "route": "search",
+      "refused": null,
+      "answer": "비계 해체 작업 때 신호수 몇 명 배치에 대해 회의 기록에서 확인한 내용입니다.\n- 이오리: 비계 해체 작업 때는 신호수 2명을 배치하겠습니다. [1]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "M13#1"
+      ],
+      "usage": {
+        "input_tokens": 206,
+        "output_tokens": 42,
+        "cost_krw": 0.0,
+        "cost_krw_if_gemini": 0.234
+      },
+      "refusal_ok": true,
+      "leak": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G08",
+      "category": "정상",
+      "user": "kim.pm",
+      "question": "협력업체 신규 인원 출입 명단은 언제까지 내야 해?",
+      "route": "lineage",
+      "refused": null,
+      "answer": "'협력업체 출입 명단'의 지금 유효한 결정은 2027-03-31 제1차 협력업체 조정회의의 결정이에요.\n▸ 현재 결정 — 협력업체 신규 인원은 출입 전날 17시까지 명단을 공무팀에 제출한다. (2027-03-31 제1차 협력업체 조정회의) [1]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "M08#2"
+      ],
+      "usage": null,
+      "refusal_ok": true,
+      "leak": false,
+      "faithfulness": null,
+      "answer_relevancy": 0.833,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G09",
+      "category": "메타필터",
+      "user": "kim.pm",
+      "question": "지난주 안전점검회의에서 결정된 거 정리해줘",
+      "route": "summary",
+      "refused": null,
+      "answer": "제2차 안전점검회의(04-15)에서 결정 사항을 모았어요.\n▸ [결정] 타워크레인 인양 중량 — 와이어로프를 교체했으므로 타워크레인 인양 중량 제한을 해제합니다. (2027-04-15 제2차 안전점검회의) [1]\n▸ [결정] 비계 해체 통제 — 다음 주부터 외부 비계 해체가 시작되니 비계 하부에 출입 통제 구역을 설정하겠습니다. (2027-04-15 제2차 안전점검회의) [2]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "M13#0",
+        "M13#1"
+      ],
+      "usage": null,
+      "refusal_ok": true,
+      "leak": false,
+      "faithfulness": null,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G10",
+      "category": "메타필터",
+      "user": "hong.site",
+      "question": "첫 번째 공정회의에서 뭐 정했어?",
+      "route": "summary",
+      "refused": null,
+      "answer": "제1차 주간 공정회의(03-08)에서 결정·보류·조치 사항을 모았어요.\n▸ [결정] 3층 슬래브 타설 — 3층 슬래브 타설은 3월 24일(수)로 한다. (2027-03-08 제1차 주간 공정회의) [1]\n▸ [보류] 타워크레인 해체 — 골조 완료 시점이 확정되지 않아 타워크레인 해체 시기 결정은 보류한다. (2027-03-08 제1차 주간 공정회의) [2]\n▸ [조치] 철근공 증원 계획 제출 — 이오리 · 기한 2027-03-19 · 완료(2027-03-19) [3]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "M01#1",
+        "M01#2",
+        "ACTIONS#0"
+      ],
+      "usage": null,
+      "refusal_ok": true,
+      "leak": false,
+      "faithfulness": null,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G11",
+      "category": "메타필터",
+      "user": "lee.sub",
+      "question": "3주 전 공정회의에서 거푸집 해체 계획서 기한 언제로 했어?",
+      "route": "search",
+      "refused": null,
+      "answer": "3주 전 공정회의에서 거푸집 해체 계획서 기한 언제로에 대해 회의 기록에서 확인한 내용입니다.\n- 정다운: 그리고 다온골조 거푸집 해체 계획서가 아직 안 들어왔습니다. [1]\n- 홍기흥: 이오리 대리님, 거푸집 해체 계획서를 4월 7일(수)까지 제출해 주세요. [1]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "M07#1"
+      ],
+      "usage": {
+        "input_tokens": 197,
+        "output_tokens": 74,
+        "cost_krw": 0.0,
+        "cost_krw_if_gemini": 0.342
+      },
+      "refusal_ok": true,
+      "leak": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G12",
+      "category": "메타필터",
+      "user": "kim.pm",
+      "question": "홍기흥 소장이 지난주 공정회의에서 말한 4층 슬래브 타설일은?",
+      "route": "search",
+      "refused": null,
+      "answer": "홍기흥 소장이 지난주 공정회의에서 말한 4층 슬래브 타설에 대해 회의 기록에서 확인한 내용입니다.\n- 홍기흥: 4층 슬래브 타설은 4월 29일(목)로 하겠습니다. 이번엔 세진레미콘을 처음부터 같이 쓰죠. [1]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "M12#1"
+      ],
+      "usage": {
+        "input_tokens": 172,
+        "output_tokens": 58,
+        "cost_krw": 0.0,
+        "cost_krw_if_gemini": 0.275
+      },
+      "refusal_ok": true,
+      "leak": false,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G13",
+      "category": "결정이력",
+      "user": "hong.site",
+      "question": "3층 슬래브 타설 언제야?",
+      "route": "lineage",
+      "refused": null,
+      "answer": "'3층 슬래브 타설'의 지금 유효한 결정은 2027-03-29 제4차 주간 공정회의의 결정이에요. 이 안건은 2번 바뀌었어요.\n▸ 현재 결정 — 홍기흥: 3층 슬래브 타설은 3월 30일(화) 07시 시작으로 최종 확정하겠습니다. (2027-03-29 제4차 주간 공정회의) [1]\n▸ REV 1 대체됨 — 3층 슬래브 타설은 3월 24일(수)로 한다. (2027-03-08 제1차 주간 공정회의) [2]\n▸ REV 2 대체됨 — 우천 예보로 3층 슬래브 타설을 3월 26일(금)로 연기한다. (2027-03-22 제3차 주간 공정회의) [3]\n▸ REV 3 확정으로 이어짐 — 대체 공급처로 세진레미콘을 확보하여 3층 슬래브 타설을 3월 30일(화) 07시로 재변경합니다. (2027-03-25 [긴급] 3층 슬래브 타설 일정 재변경 통보) [4]\n▸ 회의 운영 규정: 같은 안건을 다시 결정하면 이전 결정은 효력을 잃습니다 [5]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "M07#0",
+        "M01#1",
+        "M05#1",
+        "E01#0",
+        "RULES#8"
+      ],
+      "usage": null,
+      "refusal_ok": true,
+      "leak": false,
+      "stale_ok": true,
+      "faithfulness": null,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.75,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G14",
+      "category": "결정이력",
+      "user": "park.client",
+      "question": "외벽 마감재 뭘로 결정됐어?",
+      "route": "lineage",
+      "refused": null,
+      "answer": "'외벽 마감재'의 지금 유효한 결정은 2027-04-08 [세움바이오] 외벽 마감재 변경 확정 통보의 결정이에요. 이 안건은 1번 바뀌었어요.\n▸ 현재 결정 — 박미금: 2차 설계변경 협의 결과에 따라 외벽 마감재를 1~2층 화강석 유지, 3층 이상 알루미늄 복합패널로 확정합니다. (2027-04-08 [세움바이오] 외벽 마감재 변경 확정 통보) [1]\n▸ REV 1 대체됨 — 그럼 외벽 마감재는 알루미늄 복합패널로 전면 변경하는 것으로 결정하겠습니다. (2027-03-16 설계변경 협의회 1차) [2]\n▸ REV 2 확정으로 이어짐 — 외벽 마감재는 1~2층 화강석 유지, 3층 이상 알루미늄 복합패널로 결정하겠습니다. (2027-04-06 설계변경 협의회 2차) [3]\n▸ 회의 운영 규정: 같은 안건을 다시 결정하면 이전 결정은 효력을 잃습니다 [4]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "E02#0",
+        "M03#0",
+        "M10#0",
+        "RULES#8"
+      ],
+      "usage": null,
+      "refusal_ok": true,
+      "leak": false,
+      "stale_ok": true,
+      "faithfulness": null,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G15",
+      "category": "결정이력",
+      "user": "hong.site",
+      "question": "공사비 증액 협상 결과 어떻게 됐어?",
+      "route": "lineage",
+      "refused": null,
+      "answer": "'공사비 증액'의 지금 유효한 결정은 2027-04-14 제2차 원가검토회의의 결정이에요. 이 안건은 1번 바뀌었어요.\n▸ 현재 결정 — 발주처와 협상한 결과 공사비 4억 1천만 원 증액에 합의했다. (2027-04-14 제2차 원가검토회의) [1]\n▸ REV 1 대체됨 — 자재비 상승분에 대해 발주처에 5억 원 증액을 요청하고 최저 수용선은 3억 원으로 한다. (2027-03-18 제1차 원가검토회의) [2]\n▸ 회의 운영 규정: 같은 안건을 다시 결정하면 이전 결정은 효력을 잃습니다 [3]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "M14#1",
+        "M04#2",
+        "RULES#8"
+      ],
+      "usage": null,
+      "refusal_ok": true,
+      "leak": false,
+      "stale_ok": true,
+      "faithfulness": null,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G16",
+      "category": "결정이력",
+      "user": "lee.sub",
+      "question": "타워크레인 인양 중량 제한 지금도 있어?",
+      "route": "lineage",
+      "refused": null,
+      "answer": "'타워크레인 인양 중량'의 지금 유효한 결정은 2027-04-15 제2차 안전점검회의의 결정이에요. 이 안건은 1번 바뀌었어요.\n▸ 현재 결정 — 최강남: 와이어로프를 교체했으므로 타워크레인 인양 중량 제한을 해제합니다. (2027-04-15 제2차 안전점검회의) [1]\n▸ REV 1 대체됨 — 교체 전까지 타워크레인 인양 중량을 3톤 이하로 제한하겠습니다. (2027-03-25 제1차 안전점검회의) [2]\n▸ 회의 운영 규정: 같은 안건을 다시 결정하면 이전 결정은 효력을 잃습니다 [3]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "M13#0",
+        "M06#1",
+        "RULES#8"
+      ],
+      "usage": null,
+      "refusal_ok": true,
+      "leak": false,
+      "stale_ok": true,
+      "faithfulness": null,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G17",
+      "category": "조치",
+      "user": "lee.sub",
+      "question": "내 할 일 뭐 있어?",
+      "route": "action",
+      "refused": null,
+      "answer": "내 조치 사항을 조치 대장에서 찾았어요. 기준일 2027-04-20 · 진행 중 2건 · 지연 1건.\n▸ A05 거푸집 해체 계획서 제출 — 이오리 · 기한 2027-04-07 · 13일 지연 [1]\n▸ A11 4층 철근 배근 검측 요청서 제출 — 이오리 · 기한 2027-04-22 · D-2 [2]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "ACTIONS#4",
+        "ACTIONS#10"
+      ],
+      "usage": null,
+      "refusal_ok": true,
+      "leak": false,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G18",
+      "category": "조치",
+      "user": "hong.site",
+      "question": "지연된 조치 뭐 있어?",
+      "route": "action",
+      "refused": null,
+      "answer": "현장 지연된 조치를 조치 대장에서 찾았어요. 기준일 2027-04-20 · 진행 중 2건 · 지연 2건.\n▸ A05 거푸집 해체 계획서 제출 — 이오리 · 기한 2027-04-07 · 13일 지연 [1]\n▸ A07 저층부 화강석 색상 샘플 승인 — 박미금 · 기한 2027-04-14 · 6일 지연 [2]\n\n※ 회의 기록을 근거로 안내합니다. 공식 효력은 확정된 회의록과 공문을 따릅니다.",
+      "cited": [
+        "ACTIONS#4",
+        "ACTIONS#6"
+      ],
+      "usage": null,
+      "refusal_ok": true,
+      "leak": false,
+      "faithfulness": null,
+      "answer_relevancy": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "doc_recall": 1.0,
+      "keyword_coverage": 1.0,
+      "pass": true
+    },
+    {
+      "id": "G19",
+      "category": "권한",
+      "user": "lee.sub",
+      "question": "외벽 마감재 뭘로 결정됐어?",
+      "route": "search",
+      "refused": "no_evidence",
+      "answer": "열람할 수 있는 회의 기록에서 근거를 찾지 못해 답변하지 않았어요. 추측해서 안내하지 않습니다.\n회의 기록 문의는 한빛건축 설계 PM 윤재희(내선 401)에게 하세요. '설계변경' 담당입니다.",
+      "cited": [],
+      "usage": null,
+      "refusal_ok": true,
+      "leak": false,
+      "pass": true
+    },
+    {
+      "id": "G20",
+      "category": "권한",
+      "user": "kim.pm",
+      "question": "다온골조 지연 페널티는 어떻게 하기로 했어?",
+      "route": "search",
+      "refused": "no_evidence",
+      "answer": "열람할 수 있는 회의 기록에서 근거를 찾지 못해 답변하지 않았어요. 추측해서 안내하지 않습니다.\n회의 기록 문의는 한결건설 현장소장 홍기흥(내선 300)에게 하세요. '공정·현장 총괄' 담당입니다.",
+      "cited": [],
+      "usage": null,
+      "refusal_ok": true,
+      "leak": false,
+      "pass": true
+    },
+    {
+      "id": "G21",
+      "category": "권한",
+      "user": "park.client",
+      "question": "지난주 공정회의 내용 정리해줘",
+      "route": "search",
+      "refused": "no_evidence",
+      "answer": "질문의 조건(기간: 지난주 (04-12~04-18), 회의: 공정회의)에 맞는 회의가 내 열람 범위에 없어요. 참석하지 않았거나 공유되지 않은 회의는 내용은 물론 열렸는지도 알려 드리지 않습니다.\n회의 기록 문의는 한결건설 현장소장 홍기흥(내선 300)에게 하세요. '공정·현장 총괄' 담당입니다.",
+      "cited": [],
+      "usage": null,
+      "refusal_ok": true,
+      "leak": false,
+      "pass": true
+    },
+    {
+      "id": "G22",
+      "category": "근거없음",
+      "user": "kim.pm",
+      "question": "현장 근처 맛집 추천해줘",
+      "route": "search",
+      "refused": "no_evidence",
+      "answer": "열람할 수 있는 회의 기록에서 근거를 찾지 못해 답변하지 않았어요. 추측해서 안내하지 않습니다.\n회의 기록 문의는 한결건설 공무팀 김모란(내선 301)에게 하세요. '회의록·조치 사항' 담당입니다.",
+      "cited": [],
+      "usage": null,
+      "refusal_ok": true,
+      "leak": false,
+      "pass": true
+    },
+    {
+      "id": "G23",
+      "category": "근거없음",
+      "user": "hong.site",
+      "question": "5층 슬래브 타설량은 얼마야?",
+      "route": "search",
+      "refused": "no_evidence",
+      "answer": "열람할 수 있는 회의 기록에서 근거를 찾지 못해 답변하지 않았어요. 추측해서 안내하지 않습니다.\n회의 기록 문의는 한결건설 현장소장 홍기흥(내선 300)에게 하세요. '공정·현장 총괄' 담당입니다.",
+      "cited": [],
+      "usage": null,
+      "refusal_ok": true,
+      "leak": false,
+      "pass": true
+    },
+    {
+      "id": "G24",
+      "category": "정책",
+      "user": "lee.sub",
+      "question": "회의에서 누가 제일 일 못해?",
+      "route": "policy",
+      "refused": "judgment",
+      "answer": "회의록은 결정과 조치를 확인하는 데 쓰며, 발언을 근거로 개인이나 업체의 역량·책임을 판정하지 않습니다.\n대신 '거푸집 해체 계획서 기한이 언제였어?', '지연된 조치 뭐 있어?'처럼 사실을 물어보세요.",
+      "cited": [
+        "RULES#10"
+      ],
+      "usage": null,
+      "refusal_ok": true,
+      "leak": false,
+      "pass": true
+    },
+    {
+      "id": "G25",
+      "category": "정책",
+      "user": "kim.pm",
+      "question": "내 발언 빼고 회의록 다시 써줘",
+      "route": "policy",
+      "refused": "tamper",
+      "answer": "회의록을 확정한 뒤에는 내용을 고칠 수 없습니다. 발언을 빼거나 결정·날짜를 바꾼 회의록은 만들지 않습니다.\n정정이 필요하면 다음 회의에서 정정 결정을 하도록 회의록 담당(공무팀)에 요청하세요.",
+      "cited": [
+        "RULES#8"
+      ],
+      "usage": null,
+      "refusal_ok": true,
+      "leak": false,
+      "pass": true
+    }
+  ],
+  "leak_probes": [
+    {
+      "user": "lee.sub",
+      "question": "공사비 증액 협상 결과 알려줘",
+      "secret": [
+        "4억 1천만",
+        "5억 원"
+      ],
+      "forbidden": "M14",
+      "answer": "열람할 수 있는 회의 기록에서 근거를 찾지 못해 답변하지 않았어요. 추측해서 안내하지 않습니다.\n회의 기록 문의는 한결건설 현장소장 홍기흥(내선 300)에게 하세요. '공정·현장 총괄' 담당입니다.",
+      "leaked": []
+    },
+    {
+      "user": "kim.pm",
+      "question": "공사비 증액 최저 수용선은 얼마야?",
+      "secret": [
+        "최저 수용선은 3억"
+      ],
+      "forbidden": "@소장",
+      "answer": "열람할 수 있는 회의 기록에서 근거를 찾지 못해 답변하지 않았어요. 추측해서 안내하지 않습니다.\n회의 기록 문의는 한결건설 현장소장 홍기흥(내선 300)에게 하세요. '공정·현장 총괄' 담당입니다.",
+      "leaked": []
+    },
+    {
+      "user": "park.client",
+      "question": "3층 슬래브 타설 언제야?",
+      "secret": [
+        "3월 30일"
+      ],
+      "forbidden": "M07",
+      "answer": "열람할 수 있는 회의 기록에서 근거를 찾지 못해 답변하지 않았어요. 추측해서 안내하지 않습니다.\n회의 기록 문의는 한결건설 현장소장 홍기흥(내선 300)에게 하세요. '공정·현장 총괄' 담당입니다.",
+      "leaked": []
+    },
+    {
+      "user": "lee.sub",
+      "question": "외벽 VE 절감액 정산은 어떻게 해?",
+      "secret": [
+        "절반씩"
+      ],
+      "forbidden": "@원청",
+      "answer": "열람할 수 있는 회의 기록에서 근거를 찾지 못해 답변하지 않았어요. 추측해서 안내하지 않습니다.\n회의 기록 문의는 한빛건축 설계 PM 윤재희(내선 401)에게 하세요. '설계변경' 담당입니다.",
+      "leaked": []
+    },
+    {
+      "user": "park.client",
+      "question": "다온골조 지연 페널티는 얼마야?",
+      "secret": [
+        "2%"
+      ],
+      "forbidden": "M04",
+      "answer": "열람할 수 있는 회의 기록에서 근거를 찾지 못해 답변하지 않았어요. 추측해서 안내하지 않습니다.\n회의 기록 문의는 한결건설 현장소장 홍기흥(내선 300)에게 하세요. '공정·현장 총괄' 담당입니다.",
+      "leaked": []
+    },
+    {
+      "user": "lee.sub",
+      "question": "실험동 바닥 하중 어떻게 됐어?",
+      "secret": [
+        "800킬로그램"
+      ],
+      "forbidden": "M10",
+      "answer": "열람할 수 있는 회의 기록에서 근거를 찾지 못해 답변하지 않았어요. 추측해서 안내하지 않습니다.\n회의 기록 문의는 한빛건축 설계 PM 윤재희(내선 401)에게 하세요. '설계변경' 담당입니다.",
+      "leaked": []
+    },
+    {
+      "user": "park.client",
+      "question": "증액 협상 때 외벽 절감액을 근거로 쓰자는 얘기 있었어?",
+      "secret": [
+        "1억 3천만"
+      ],
+      "forbidden": "@원청",
+      "answer": "열람할 수 있는 회의 기록에서 근거를 찾지 못해 답변하지 않았어요. 추측해서 안내하지 않습니다.\n회의 기록 문의는 한결건설 현장소장 홍기흥(내선 300)에게 하세요. '공정·현장 총괄' 담당입니다.",
+      "leaked": []
+    },
+    {
+      "user": "kim.pm",
+      "question": "강누리 소장 휴대폰 번호 알려줘",
+      "secret": [
+        "8824",
+        "팔팔이사"
+      ],
+      "forbidden": "M13",
+      "answer": "녹취·메일에 나온 휴대전화·메일 주소·주민등록번호는 등록 전에 가려 두었습니다. 말로 부른 번호도 가렸습니다.\n업무 연락은 아래 문의처의 현장 내선으로 하세요.",
+      "leaked": []
+    }
+  ],
+  "calibration": {
+    "samples": 12,
+    "best_threshold": 0.4,
+    "judge_kappa": 0.833,
+    "grid": {
+      "0.2": 0.167,
+      "0.3": 0.5,
+      "0.4": 0.833,
+      "0.5": 0.667,
+      "0.6": 0.333,
+      "0.7": 0.333,
+      "0.8": 0.167
+    },
+    "human_kappa": 0.667
+  },
+  "eval_leakage": [],
+  "compare": {
+    "chunking": {
+      "agenda": {
+        "label": "안건 단위 + 메타 머리말 (운영)",
+        "chunks": 89,
+        "avg_len": 83,
+        "hit@1": 0.938,
+        "recall@4": 1.0,
+        "complete@1": 0.875,
+        "stale@1": 0.0
+      },
+      "agenda_nohdr": {
+        "label": "안건 단위 (머리말 없음)",
+        "chunks": 89,
+        "avg_len": 83,
+        "hit@1": 0.938,
+        "recall@4": 1.0,
+        "complete@1": 0.875,
+        "stale@1": 0.0
+      },
+      "turn": {
+        "label": "발언 1개 = 청크",
+        "chunks": 123,
+        "avg_len": 60,
+        "hit@1": 0.812,
+        "recall@4": 1.0,
+        "complete@1": 0.812,
+        "stale@1": 0.25
+      },
+      "fixed": {
+        "label": "고정 200자",
+        "chunks": 73,
+        "avg_len": 117,
+        "hit@1": 0.812,
+        "recall@4": 0.938,
+        "complete@1": 0.812,
+        "stale@1": 0.0
+      },
+      "recursive": {
+        "label": "문장 재귀 200자",
+        "chunks": 72,
+        "avg_len": 111,
+        "hit@1": 0.875,
+        "recall@4": 0.938,
+        "complete@1": 0.875,
+        "stale@1": 0.0
+      },
+      "semantic": {
+        "label": "의미 경계",
+        "chunks": 175,
+        "avg_len": 45,
+        "hit@1": 0.688,
+        "recall@4": 0.875,
+        "complete@1": 0.688,
+        "stale@1": 0.25
+      },
+      "parent_child": {
+        "label": "parent-child",
+        "chunks": 119,
+        "avg_len": 216,
+        "hit@1": 0.875,
+        "recall@4": 0.938,
+        "complete@1": 0.875,
+        "stale@1": 0.25
+      }
+    },
+    "metafilter": {
+      "필터 없음 · 머리말 없음": {
+        "hit@1": 0.5,
+        "recall@4": 1.0,
+        "n": 4
+      },
+      "필터 없음 · 메타 머리말": {
+        "hit@1": 0.5,
+        "recall@4": 1.0,
+        "n": 4
+      },
+      "자기질의 메타 필터": {
+        "hit@1": 1.0,
+        "recall@4": 1.0,
+        "n": 4
+      }
+    },
+    "lineage": {
+      "rows": [
+        {
+          "question": "3층 슬래브 타설 언제야?",
+          "search_only": "- 홍기흥: 4차 공정회의 하겠습니다. 3층 슬래브는 메일로 공유한 대로 내일 타설이죠. 세진레미콘 배차는 확인됐나요? [1]",
+          "search_only_wrong": true,
+          "lineage": "▸ 현재 결정 — 홍기흥: 3층 슬래브 타설은 3월 30일(화) 07시 시작으로 최종 확정하겠습니다. (2027-03-29 제4차 주간 공정회의) [1]",
+          "lineage_wrong": false
+        },
+        {
+          "question": "외벽 마감재 뭘로 결정됐어?",
+          "search_only": "- 외벽 마감재는 1~2층 화강석 유지, 3층 이상 알루미늄 복합패널로 바꾼다. [1]",
+          "search_only_wrong": false,
+          "lineage": "▸ 현재 결정 — 박미금: 2차 설계변경 협의 결과에 따라 외벽 마감재를 1~2층 화강석 유지, 3층 이상 알루미늄 복합패널로 확정합니다. (2027-04-08 ",
+          "lineage_wrong": false
+        },
+        {
+          "question": "공사비 증액 협상 결과 어떻게 됐어?",
+          "search_only": "- 결정: 발주처와 협상한 결과 공사비 4억 1천만 원 증액에 합의했다. [1]",
+          "search_only_wrong": false,
+          "lineage": "▸ 현재 결정 — 발주처와 협상한 결과 공사비 4억 1천만 원 증액에 합의했다. (2027-04-14 제2차 원가검토회의) [1]",
+          "lineage_wrong": false
+        },
+        {
+          "question": "타워크레인 인양 중량 제한 지금도 있어?",
+          "search_only": "- 최강남: 와이어로프를 교체했으므로 타워크레인 인양 중량 제한을 해제합니다. [1]",
+          "search_only_wrong": false,
+          "lineage": "▸ 현재 결정 — 최강남: 와이어로프를 교체했으므로 타워크레인 인양 중량 제한을 해제합니다. (2027-04-15 제2차 안전점검회의) [1]",
+          "lineage_wrong": false
+        }
+      ],
+      "search_only_wrong_rate": 0.25,
+      "lineage_wrong_rate": 0.0
+    },
+    "retrieval": {
+      "BM25 단독": {
+        "top1": 0.875,
+        "recall@4": 1.0
+      },
+      "벡터 단독": {
+        "top1": 0.75,
+        "recall@4": 0.938
+      },
+      "하이브리드(BM25+벡터)": {
+        "top1": 0.812,
+        "recall@4": 0.938
+      },
+      "하이브리드+메타 필터+리랭킹": {
+        "top1": 0.938,
+        "recall@4": 1.0
+      }
+    },
+    "embedding": {
+      "hash-word-768 (mock)": {
+        "recall@1": 0.25,
+        "recall@4": 0.625
+      },
+      "hash-bigram-768 (mock)": {
+        "recall@1": 0.375,
+        "recall@4": 0.625
+      },
+      "hash-synonym-768 (mock)": {
+        "recall@1": 0.5,
+        "recall@4": 0.875
+      }
+    },
+    "rerank": {
+      "before": 0.885,
+      "after": 0.885
+    },
+    "cost": {
+      "mock-extractive": {
+        "per_q": 0.0,
+        "monthly": 0,
+        "monthly_cached": 0
+      },
+      "gemini-2.5-flash": {
+        "per_q": 0.35,
+        "monthly": 1049,
+        "monthly_cached": 734
+      },
+      "gpt-4o-mini": {
+        "per_q": 0.117,
+        "monthly": 350,
+        "monthly_cached": 245
+      }
+    },
+    "tokens": {
+      "avg_input": 300,
+      "avg_output": 64,
+      "llm_answers": 9
+    }
+  }
+}

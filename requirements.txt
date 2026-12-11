@@ -1,0 +1,13 @@
+# meetpick dependencies (Python 3.11, versions verified 2026-12)
+fastapi==0.166.0
+starlette==1.10.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+PyJWT[crypto]==2.15.1
+httpx==0.29.0
+python-dotenv==1.2.4
+openpyxl==3.1.5
+pandas==3.1.2
+redis==8.2.0
+streamlit==1.68.0
+pytest==9.2.0

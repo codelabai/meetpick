@@ -1,0 +1,383 @@
+{
+  "company": "한결건설",
+  "project": "판교 세움바이오 R&D센터 신축공사",
+  "anchor": "2027-04-20",
+  "people": {
+    "홍기흥": [
+      "한결건설",
+      "현장소장"
+    ],
+    "김모란": [
+      "한결건설",
+      "공무팀 대리"
+    ],
+    "정다운": [
+      "한결건설",
+      "공사과장"
+    ],
+    "최강남": [
+      "한결건설",
+      "안전관리자"
+    ],
+    "이오리": [
+      "다온골조",
+      "현장대리인"
+    ],
+    "강누리": [
+      "누리전기",
+      "현장소장"
+    ],
+    "박미금": [
+      "세움바이오",
+      "시설팀 감독관"
+    ],
+    "윤재희": [
+      "한빛건축",
+      "설계 PM"
+    ]
+  },
+  "documents": [
+    {
+      "doc_id": "M01",
+      "title": "제1차 주간 공정회의",
+      "meeting_type": "공정회의",
+      "date": "2027-03-08",
+      "time": "10:00",
+      "place": "현장 사무소 2층 회의실",
+      "path": "minutes/M01_공정회의_1차.docx",
+      "attendees": [
+        "홍기흥",
+        "김모란",
+        "정다운",
+        "최강남",
+        "이오리",
+        "강누리"
+      ],
+      "shared_with": [],
+      "ordinal": 1
+    },
+    {
+      "doc_id": "M02",
+      "title": "제2차 주간 공정회의",
+      "meeting_type": "공정회의",
+      "date": "2027-03-15",
+      "time": "10:00",
+      "place": "현장 사무소 2층 회의실",
+      "path": "transcripts/M02_공정회의_2차.vtt",
+      "attendees": [
+        "홍기흥",
+        "김모란",
+        "정다운",
+        "최강남",
+        "이오리",
+        "강누리"
+      ],
+      "shared_with": [],
+      "ordinal": 2
+    },
+    {
+      "doc_id": "M03",
+      "title": "설계변경 협의회 1차",
+      "meeting_type": "설계변경 협의",
+      "date": "2027-03-16",
+      "time": "14:00",
+      "place": "화상회의",
+      "path": "transcripts/M03_설계변경협의_1차.vtt",
+      "attendees": [
+        "홍기흥",
+        "김모란",
+        "박미금",
+        "윤재희"
+      ],
+      "shared_with": [],
+      "ordinal": 1
+    },
+    {
+      "doc_id": "M04",
+      "title": "제1차 원가검토회의",
+      "meeting_type": "원가검토회의",
+      "date": "2027-03-18",
+      "time": "16:00",
+      "place": "현장 사무소 소장실",
+      "path": "minutes/M04_원가검토_1차.docx",
+      "attendees": [
+        "홍기흥",
+        "김모란",
+        "정다운"
+      ],
+      "shared_with": [],
+      "ordinal": 1,
+      "restrict": "원청"
+    },
+    {
+      "doc_id": "M05",
+      "title": "제3차 주간 공정회의",
+      "meeting_type": "공정회의",
+      "date": "2027-03-22",
+      "time": "10:00",
+      "place": "현장 사무소 2층 회의실",
+      "path": "minutes/M05_공정회의_3차.docx",
+      "attendees": [
+        "홍기흥",
+        "김모란",
+        "정다운",
+        "최강남",
+        "이오리",
+        "강누리"
+      ],
+      "shared_with": [],
+      "ordinal": 3
+    },
+    {
+      "doc_id": "M06",
+      "title": "제1차 안전점검회의",
+      "meeting_type": "안전점검회의",
+      "date": "2027-03-25",
+      "time": "08:00",
+      "place": "현장 안전교육장",
+      "path": "transcripts/M06_안전점검_1차.srt",
+      "attendees": [
+        "최강남",
+        "정다운",
+        "김모란",
+        "이오리",
+        "강누리"
+      ],
+      "shared_with": [],
+      "ordinal": 1
+    },
+    {
+      "doc_id": "E01",
+      "title": "[긴급] 3층 슬래브 타설 일정 재변경 통보",
+      "meeting_type": "메일",
+      "date": "2027-03-25",
+      "time": "14:12",
+      "place": "",
+      "path": "mail/E01_3층슬래브_재변경_통보.eml",
+      "attendees": [
+        "김모란",
+        "홍기흥",
+        "이오리",
+        "정다운",
+        "강누리"
+      ],
+      "shared_with": [],
+      "ordinal": null
+    },
+    {
+      "doc_id": "E01R",
+      "title": "Re: [긴급] 3층 슬래브 타설 일정 재변경 통보",
+      "meeting_type": "메일",
+      "date": "2027-03-25",
+      "time": "15:40",
+      "place": "",
+      "path": "mail/E01_re_이오리_회신.eml",
+      "attendees": [
+        "이오리",
+        "김모란",
+        "홍기흥",
+        "정다운"
+      ],
+      "shared_with": [],
+      "ordinal": null,
+      "reply_to": "E01"
+    },
+    {
+      "doc_id": "M07",
+      "title": "제4차 주간 공정회의",
+      "meeting_type": "공정회의",
+      "date": "2027-03-29",
+      "time": "10:00",
+      "place": "현장 사무소 2층 회의실",
+      "path": "transcripts/M07_공정회의_4차.vtt",
+      "attendees": [
+        "홍기흥",
+        "김모란",
+        "정다운",
+        "최강남",
+        "이오리",
+        "강누리"
+      ],
+      "shared_with": [],
+      "ordinal": 4
+    },
+    {
+      "doc_id": "M08",
+      "title": "제1차 협력업체 조정회의",
+      "meeting_type": "협력업체 조정회의",
+      "date": "2027-03-31",
+      "time": "15:00",
+      "place": "현장 사무소 2층 회의실",
+      "path": "minutes/M08_협력업체조정_1차.docx",
+      "attendees": [
+        "김모란",
+        "정다운",
+        "이오리",
+        "강누리"
+      ],
+      "shared_with": [],
+      "ordinal": 1
+    },
+    {
+      "doc_id": "M09",
+      "title": "제5차 주간 공정회의",
+      "meeting_type": "공정회의",
+      "date": "2027-04-05",
+      "time": "10:00",
+      "place": "현장 사무소 2층 회의실",
+      "path": "minutes/M09_공정회의_5차.docx",
+      "attendees": [
+        "홍기흥",
+        "김모란",
+        "정다운",
+        "최강남",
+        "이오리",
+        "강누리"
+      ],
+      "shared_with": [],
+      "ordinal": 5
+    },
+    {
+      "doc_id": "M10",
+      "title": "설계변경 협의회 2차",
+      "meeting_type": "설계변경 협의",
+      "date": "2027-04-06",
+      "time": "14:00",
+      "place": "화상회의",
+      "path": "transcripts/M10_설계변경협의_2차.vtt",
+      "attendees": [
+        "홍기흥",
+        "김모란",
+        "박미금",
+        "윤재희"
+      ],
+      "shared_with": [],
+      "ordinal": 2
+    },
+    {
+      "doc_id": "M11",
+      "title": "4월 발주처 월간 보고",
+      "meeting_type": "발주처 보고",
+      "date": "2027-04-08",
+      "time": "10:00",
+      "place": "세움바이오 본사 회의실",
+      "path": "reports/M11_발주처_월간보고.pptx",
+      "attendees": [
+        "홍기흥",
+        "김모란",
+        "박미금"
+      ],
+      "shared_with": [],
+      "ordinal": 1
+    },
+    {
+      "doc_id": "E02",
+      "title": "[세움바이오] 외벽 마감재 변경 확정 통보",
+      "meeting_type": "메일",
+      "date": "2027-04-08",
+      "time": "17:05",
+      "place": "",
+      "path": "mail/E02_외벽마감재_확정.eml",
+      "attendees": [
+        "박미금",
+        "홍기흥",
+        "김모란",
+        "윤재희"
+      ],
+      "shared_with": [],
+      "ordinal": null
+    },
+    {
+      "doc_id": "M12",
+      "title": "제6차 주간 공정회의",
+      "meeting_type": "공정회의",
+      "date": "2027-04-12",
+      "time": "10:00",
+      "place": "현장 사무소 2층 회의실",
+      "path": "transcripts/M12_공정회의_6차.vtt",
+      "attendees": [
+        "홍기흥",
+        "김모란",
+        "정다운",
+        "최강남",
+        "이오리",
+        "강누리"
+      ],
+      "shared_with": [],
+      "ordinal": 6
+    },
+    {
+      "doc_id": "M14",
+      "title": "제2차 원가검토회의",
+      "meeting_type": "원가검토회의",
+      "date": "2027-04-14",
+      "time": "16:00",
+      "place": "현장 사무소 소장실",
+      "path": "minutes/M14_원가검토_2차.docx",
+      "attendees": [
+        "홍기흥",
+        "김모란",
+        "정다운"
+      ],
+      "shared_with": [],
+      "ordinal": 2,
+      "restrict": "원청"
+    },
+    {
+      "doc_id": "M13",
+      "title": "제2차 안전점검회의",
+      "meeting_type": "안전점검회의",
+      "date": "2027-04-15",
+      "time": "08:00",
+      "place": "현장 안전교육장",
+      "path": "transcripts/M13_안전점검_2차.srt",
+      "attendees": [
+        "최강남",
+        "정다운",
+        "이오리",
+        "강누리"
+      ],
+      "shared_with": [],
+      "ordinal": 2
+    },
+    {
+      "doc_id": "ACTIONS",
+      "title": "조치 사항 대장",
+      "meeting_type": "대장",
+      "date": "2027-04-20",
+      "time": "",
+      "place": "",
+      "path": "tracker/조치대장.xlsx",
+      "attendees": [],
+      "shared_with": [],
+      "ordinal": null,
+      "row_restrict": {
+        "A09": "소장"
+      }
+    },
+    {
+      "doc_id": "RULES",
+      "title": "현장 회의 운영 규정",
+      "meeting_type": "규정",
+      "date": "2027-03-08",
+      "time": "",
+      "place": "",
+      "path": "rules/회의운영규정.md",
+      "attendees": [],
+      "shared_with": [],
+      "ordinal": null
+    },
+    {
+      "doc_id": "GLOSSARY",
+      "title": "현장 용어집",
+      "meeting_type": "용어집",
+      "date": "2027-03-08",
+      "time": "",
+      "place": "",
+      "path": "glossary/현장용어집.csv",
+      "attendees": [],
+      "shared_with": [],
+      "ordinal": null
+    }
+  ]
+}

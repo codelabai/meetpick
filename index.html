@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>meetpick — 현장 회의록 결정사항 챗봇 | 0조 포트폴리오</title>
+<meta name="description" content="건설 현장 회의 기록 RAG. 결정 이력(REV)으로 지금 유효한 결정, 자기질의 메타데이터 필터, 청킹 6종 실측 비교, 회의 참석 관계 기반 권한, VTT·SRT·EML 파서, 읽은 숫자 마스킹. 골든셋 25/25, 번복 오답률 0, 유출 0건, pytest 64개.">
+<link rel="icon" type="image/png" href="ui/assets/favicon.png">
+<link rel="icon" type="image/svg+xml" href="ui/assets/mark.svg">
+<link rel="apple-touch-icon" href="ui/assets/apple-touch-icon.png">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bp:#0e2a47;--bp2:#133a61;--cyan:#2c8fc9;--cyan2:#7fc4ea;--cyan-soft:#e4f2fb;--paper:#fbfdff;--paper2:#f2f7fb;--grid:#e3ecf4;
+  --line:#d4e1ec;--line2:#b7cbdc;--ink:#12263b;--ink2:#2c4258;--sub:#5a6f84;--muted:#8a9bad;--orange:#f26b1d;--orange-soft:#fff0e6;
+  --green:#1f9d6b;--green-soft:#e3f6ee;--amber:#b7800f;--red:#d64545;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+nav{position:sticky;top:0;z-index:20;background:var(--bp);border-bottom:2px solid var(--cyan)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}.logo b{font-size:20px;font-weight:900;letter-spacing:-.03em;color:#fff}.logo b i{font-style:normal;color:var(--orange)}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:13.5px;font-weight:700}nav ul a{text-decoration:none;color:#a9c7e0}nav ul a:hover{color:#fff}
+@media(max-width:860px){nav ul{display:none}}
+section{padding:68px 0}
+.k{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--cyan);font-weight:700;margin-bottom:6px}
+h2{font-size:32px;line-height:1.28;margin:0 0 12px;letter-spacing:-.035em;font-weight:900}h2 em{font-style:normal;color:var(--orange)}
+.lead{color:var(--sub);font-size:16px;max-width:800px;margin:0 0 28px}
+.hero{background:var(--bp);color:#fff;padding:56px 0 48px;
+  background-image:linear-gradient(rgba(127,196,234,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(127,196,234,.1) 1px,transparent 1px);background-size:32px 32px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:11.5px;border:1px solid var(--cyan2);color:var(--cyan2);padding:4px 10px;letter-spacing:.08em}
+.hero h1{font-size:44px;line-height:1.2;letter-spacing:-.04em;margin:16px 0 14px;font-weight:900}.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{color:#c7dcec;font-size:16.5px;max-width:560px}
+.btns{display:flex;gap:10px;margin:22px 0}.btn{text-decoration:none;font-weight:800;padding:12px 20px;border:2px solid #fff;font-size:15px}
+.btn.p{background:var(--orange);border-color:var(--orange)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--cyan2);margin-top:24px}
+.stats div{padding:12px 14px;border-right:1px solid rgba(127,196,234,.4)}.stats div:last-child{border:0}
+.stats b{display:block;font-family:var(--mono);font-size:24px}.stats small{color:#a9c7e0;font-size:12px}
+.shot{border:2px solid #fff;outline:1px solid rgba(255,255,255,.4);outline-offset:6px;width:100%;display:block;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#fff;border:1.5px solid var(--bp);padding:18px}
+.card h3{margin:6px 0 6px;font-size:17px}.card p{margin:0;color:var(--sub);font-size:14.5px}
+.card .tag{font-family:var(--mono);font-size:11px;font-weight:700;background:var(--bp);color:#fff;padding:2px 7px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--bp);font-size:14px}
+th{text-align:left;font-family:var(--mono);font-size:11.5px;color:var(--sub);background:var(--paper2);padding:8px 10px;border-bottom:1.5px solid var(--bp)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}tr.best td{background:var(--orange-soft);font-weight:800}
+.bar{display:inline-block;height:8px;background:var(--bp);vertical-align:middle;margin-right:6px}.bar.o{background:var(--orange)}
+.rev{width:100%;border-collapse:collapse;border:1.5px solid var(--bp);background:#fff;font-size:14px}
+.rev td{padding:9px 10px;border-bottom:1px solid var(--line)}
+.tri{display:inline-flex;align-items:flex-end;justify-content:center;width:26px;height:22px;clip-path:polygon(50% 0,100% 100%,0 100%);color:#fff;font-family:var(--mono);font-size:11px;font-weight:700}
+.st{font-size:11.5px;font-weight:800;padding:2px 8px}.st-ok{background:var(--green-soft);color:#13704b}.st-rev{background:var(--orange-soft);color:#b4470b}.st-conf{background:var(--cyan-soft);color:var(--bp2)}
+.old{color:var(--sub);text-decoration:line-through wavy rgba(242,107,29,.7)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.gal figure{margin:0;background:#fff;border:1.5px solid var(--bp)}
+.gal img{width:100%;display:block;border-bottom:1px solid var(--line)}.gal figcaption{padding:8px 12px;font-size:13.5px;color:var(--sub)}
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.team div{background:#fff;border:1.5px solid var(--bp);padding:14px}
+.team img{width:56px;height:56px;border:1.5px solid var(--bp);border-radius:6px}.team b{display:block;margin-top:6px}.team small{color:var(--sub);font-size:12.5px;line-height:1.5;display:block}
+.alt{background:#fff;border-top:1.5px solid var(--bp);border-bottom:1.5px solid var(--bp)}
+footer{background:var(--bp);color:#a9c7e0;padding:26px 0;font-size:13px;font-family:var(--mono)}
+@media(max-width:900px){.hero-grid,.two{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.gal{grid-template-columns:1fr}.team{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#"><img src="ui/assets/mark.svg" width="32" height="32" alt=""><b>meet<i>pick</i></b></a>
+  <ul><li><a href="#problem">문제</a></li><li><a href="#lineage">결정 이력</a></li><li><a href="#chunking">청킹 실험</a></li><li><a href="#meta">메타데이터</a></li>
+  <li><a href="#access">권한</a></li><li><a href="#quality">품질</a></li><li><a href="#gallery">화면</a></li><li><a href="#team">팀</a></li></ul>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="badge">RAG · LG CNS AI캠퍼스 · 0조 예시 프로젝트</span>
+    <h1>회의는 끝나도 결정은 바뀐다.<br><em>지금 유효한 결정</em>을 근거와 함께.</h1>
+    <p>가상 건설사 한결건설의 신축 현장에서 열린 회의 기록 — 회의록·화상회의 자막·현장 녹화·메일 — 을 찾아 답하는 챗봇입니다.
+      같은 안건이 다시 정해지면 개정 이력(REV)으로 이어서 최신 결정을 답하고, 내가 참석한 회의의 기록만 보여 줍니다.</p>
+    <div class="btns"><a class="btn p" href="https://meetpick.streamlit.app">라이브 데모 열기 →</a><a class="btn" href="https://github.com/codelabai/meetpick">GitHub 저장소</a></div>
+    <div class="stats"><div><b>25/25</b><small>골든셋</small></div><div><b>0.0</b><small>번복 오답률</small></div>
+      <div><b>6종</b><small>청킹 실측 비교</small></div><div><b>0건</b><small>권한 밖 유출</small></div></div>
+  </div>
+  <img class="shot" src="docs/images/04_lineage.png" alt="결정 이력 답변 화면">
+</div></header>
+
+<section id="problem"><div class="wrap">
+  <span class="k">PROBLEM</span>
+  <h2>3층 슬래브 타설일은 6주 동안 <em>네 번</em> 기록됐다</h2>
+  <p class="lead">첫 결정 → 우천 예보로 연기 → 레미콘 공장 고장으로 재변경 → 확정. 의미 검색은 문장이 가장 비슷한 기록, 대개 첫 결정을 1위로 올립니다.
+    그리고 회의록은 아무에게나 보여 줄 수 없습니다 — 협력업체는 원가회의를, 발주처는 공정회의를 보면 안 됩니다.</p>
+  <div class="cards">
+    <div class="card"><span class="tag">LIN</span><h3>결정 이력(REV)</h3><p>문장마다 결정·보류·조치를 가르고 안건 ID 를 붙여 시간순으로 잇습니다. 지금 유효한 결정 + 바뀐 이유 + 회의 운영 규정 인용.</p></div>
+    <div class="card"><span class="tag">META</span><h3>자기질의 메타데이터 필터</h3><p>"지난주 안전점검회의에서 정한 것", "홍기흥 소장이 말한" — 질문을 기간·회의 종류·차수·발언자 필터로 바꿉니다.</p></div>
+    <div class="card"><span class="tag">ACL</span><h3>참석 관계가 곧 권한</h3><p>회의 참석자와 그 소속 회사에만 공유. 회의 안의 [비공개: 원청]·[비공개: 소장] 구역, 보이지 않는 회의는 개수도 숨깁니다.</p></div>
+  </div>
+</div></section>
+
+<section id="lineage" class="alt"><div class="wrap two">
+  <div>
+    <span class="k">DECISION LINEAGE</span>
+    <h2>도면의 개정 이력표처럼</h2>
+    <p class="lead">숫자(날짜·층·금액)가 같은 다음 결정은 '대체'가 아니라 '확정으로 이어짐'으로 구분합니다. 회의 결정 → 메일 확정이 번복으로 보이지 않게.</p>
+    <table class="rev">
+      <tr><td><span class="tri" style="background:var(--green)">4</span></td><td class="mono">제4차 공정회의</td><td>타설 07시 시작으로 <b>최종 확정</b></td><td><span class="st st-ok">유효</span></td></tr>
+      <tr><td><span class="tri" style="background:var(--bp)">3</span></td><td class="mono">긴급 메일</td><td>레미콘 2공장 고장 → 세진레미콘으로 재변경</td><td><span class="st st-conf">확정으로 이어짐</span></td></tr>
+      <tr><td><span class="tri" style="background:var(--orange)">2</span></td><td class="mono">제3차 공정회의</td><td class="old">우천 예보(강수확률 80%)로 연기</td><td><span class="st st-rev">대체됨</span></td></tr>
+      <tr><td><span class="tri" style="background:var(--orange)">1</span></td><td class="mono">제1차 공정회의</td><td class="old">첫 결정</td><td><span class="st st-rev">대체됨</span></td></tr>
+    </table>
+  </div>
+  <div>
+    <table><tr><th>번복된 안건 4문항</th><th>옛 결정을 첫 줄에 답한 비율</th></tr>
+      <tr><td>검색만</td><td><span class="bar o" style="width:50px"></span><b class="mono">0.25</b></td></tr>
+      <tr class="best"><td>결정 이력 경로</td><td><span class="bar o" style="width:2px"></span><b class="mono">0.00</b></td></tr></table>
+    <p class="lead" style="margin-top:14px;font-size:14.5px">GraphRAG 는 쓰지 않았습니다. 관계가 '같은 안건의 다음 기록' 한 종류·한 방향이라 안건 ID + 정렬로 충분했습니다(Day038 사용 판단).</p>
+  </div>
+</div></section>
+
+<section id="chunking"><div class="wrap">
+  <span class="k">DAY028 · CHUNKING</span>
+  <h2>회의는 의미가 아니라 <em>안건</em>으로 나뉜다</h2>
+  <p class="lead">같은 검색(권한 → 메타 필터 → 하이브리드 → 리랭킹)으로 6가지 자르기를 골든셋 16문항에 재고 운영 방식을 골랐습니다.
+    결정 완결성 = 1위 청크 하나에 결정과 날짜·담당·수치가 모두 있는 비율.</p>
+  <table><tr><th>전략</th><th>청크</th><th>hit@1</th><th>결정 완결성</th><th>옛 결정 1위 ↓</th></tr>
+    <tr class="best"><td>안건 단위 + 메타 머리말 (운영)</td><td class="mono">89</td><td><span class="bar" style="width:84px"></span>0.938</td><td><span class="bar" style="width:79px"></span>0.875</td><td><span class="bar o" style="width:2px"></span>0.000</td></tr>
+    <tr><td>안건 단위 (머리말 없음)</td><td class="mono">89</td><td><span class="bar" style="width:84px"></span>0.938</td><td><span class="bar" style="width:79px"></span>0.875</td><td><span class="bar o" style="width:2px"></span>0.000</td></tr>
+    <tr><td>문장 재귀 200자</td><td class="mono">72</td><td><span class="bar" style="width:79px"></span>0.875</td><td><span class="bar" style="width:79px"></span>0.875</td><td><span class="bar o" style="width:2px"></span>0.000</td></tr>
+    <tr><td>parent-child</td><td class="mono">119</td><td><span class="bar" style="width:79px"></span>0.875</td><td><span class="bar" style="width:79px"></span>0.875</td><td><span class="bar o" style="width:22px"></span>0.250</td></tr>
+    <tr><td>발언 1개 = 청크</td><td class="mono">123</td><td><span class="bar" style="width:73px"></span>0.812</td><td><span class="bar" style="width:73px"></span>0.812</td><td><span class="bar o" style="width:22px"></span>0.250</td></tr>
+    <tr><td>고정 200자</td><td class="mono">73</td><td><span class="bar" style="width:73px"></span>0.812</td><td><span class="bar" style="width:73px"></span>0.812</td><td><span class="bar o" style="width:2px"></span>0.000</td></tr>
+    <tr><td>의미 경계</td><td class="mono">175</td><td><span class="bar" style="width:62px"></span>0.688</td><td><span class="bar" style="width:62px"></span>0.688</td><td><span class="bar o" style="width:22px"></span>0.250</td></tr>
+  </table>
+  <p class="lead" style="margin-top:12px;font-size:14px">정직하게: 메타 머리말과 리랭커는 이 데이터·해시 임베딩에서 측정 가능한 이득이 없었습니다(머리말 0.5 → 0.5, MRR 0.885 → 0.885). 그대로 기록했습니다.</p>
+</div></section>
+
+<section id="meta" class="alt"><div class="wrap two">
+  <div>
+    <span class="k">DAY029 · METADATA</span>
+    <h2>메타데이터는 세 곳에서 온다</h2>
+    <table><tr><th>출처</th><th>필드</th></tr>
+      <tr><td>매니페스트(회의 시스템)</td><td>회의 ID · 종류 · 일시 · 차수 · 참석자 · 공유 범위</td></tr>
+      <tr><td>파일 안</td><td>VTT <code>NOTE</code> · DOCX 머리 표 · 메일 헤더</td></tr>
+      <tr><td>내용 추출</td><td>화자 · 자막 시각 · 안건 · 결정/보류/조치 · 안건 ID</td></tr></table>
+  </div>
+  <div>
+    <span class="k">SELF-QUERY</span>
+    <h2>"지난주 안전점검회의에서 정한 것"</h2>
+    <table><tr><th>방식 (조건 질문 4개)</th><th>hit@1</th></tr>
+      <tr><td>필터 없음</td><td><span class="bar" style="width:45px"></span>0.5</td></tr>
+      <tr class="best"><td>자기질의 메타 필터</td><td><span class="bar" style="width:90px"></span>1.0</td></tr></table>
+    <p class="lead" style="margin-top:12px;font-size:14.5px">녹취의 개인정보: 자동 자막은 번호를 한글로 적습니다("공일공 팔팔이사에…"). 숫자와 '읽은 숫자'를 둘 다 가리고, 유출 검사기도 같은 눈으로 봅니다.</p>
+  </div>
+</div></section>
+
+<section id="access"><div class="wrap">
+  <span class="k">DAY033~034 · ACCESS</span>
+  <h2>같은 질문, 다른 출입증</h2>
+  <table><tr><th>질문</th><th>홍기흥 · 원청 현장소장</th><th>김모란 · 원청 공무</th><th>이오리 · 협력업체</th><th>박미금 · 발주처</th></tr>
+    <tr><td>3층 슬래브 타설 언제야?</td><td>REV 4 확정</td><td>같음</td><td>같음(참석)</td><td>근거 없음</td></tr>
+    <tr><td>외벽 마감재 뭘로 결정됐어?</td><td>1~2층 화강석</td><td>같음</td><td>근거 없음</td><td>REV 3 + 바뀐 이유</td></tr>
+    <tr><td>지난주 원가검토회의 내용</td><td>안건 4개</td><td>원청 안건 2개만</td><td>"열람 범위에 없어요"</td><td>같음</td></tr>
+    <tr><td>내 할 일 뭐 있어?</td><td>-</td><td>견적 비교 D-3</td><td>거푸집 계획서 지연</td><td>샘플 승인 지연</td></tr></table>
+</div></section>
+
+<section id="quality" class="alt"><div class="wrap">
+  <span class="k">DAY039~043 · QUALITY</span>
+  <h2>품질 게이트 0.85 전부 통과</h2>
+  <div class="cards">
+    <div class="card"><span class="tag">RAGAS</span><h3>1.0 · 0.98 · 0.986 · 1.0</h3><p>faithfulness · answer relevancy · context precision · context recall (모의 모델 — 실제 LLM 연결 시 다시 측정)</p></div>
+    <div class="card"><span class="tag">GOLDEN</span><h3>25/25</h3><p>정상 8 · 메타필터 4 · 결정이력 4(옛 결정을 첫 줄에 쓰면 실패) · 조치 2 · 권한 3 · 근거없음 2 · 정책 2</p></div>
+    <div class="card"><span class="tag">LEAK</span><h3>0건 · pytest 64개</h3><p>유출 탐침 8종(회의 안 비공개 블록·소장 안건·읽은 번호 포함), 색인 내 개인정보 원문 0건</p></div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <span class="k">SCREENS · 도면 작업창</span>
+  <h2>화면 전체가 도면 한 장</h2>
+  <p class="lead">상단 헤더·세로 메뉴 대신 CAD 프로그램처럼 아래 시트 탭과 상태 표시줄. 위에는 회의를 기호로 찍은 공정표 스트립, 오른쪽엔 속성 패널과 표제란.</p>
+  <div class="gal">
+    <figure><img src="docs/images/01_login.png" alt=""><figcaption>도면 표지 · 현장 출입 명부 (안전모 색 = 소속)</figcaption></figure>
+    <figure><img src="docs/images/05_register.png" alt=""><figcaption>결정 대장 — 안건별 개정 이력</figcaption></figure>
+    <figure><img src="docs/images/07_lab.png" alt=""><figcaption>청킹 실험실 — 같은 기록, 6가지 자르기</figcaption></figure>
+    <figure><img src="docs/images/12_metafilter.png" alt=""><figcaption>자기질의 → 메타데이터 필터 칩</figcaption></figure>
+    <figure><img src="docs/images/14_sub_view.png" alt=""><figcaption>협력업체 시점 — 내 조치 · 근거 없음</figcaption></figure>
+    <figure><img src="docs/images/11_stepup_ok.png" alt=""><figcaption>현장소장 열람 감사 (step-up)</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="team" class="alt"><div class="wrap">
+  <span class="k">TEAM · 0조</span>
+  <h2>누가 무엇을 만들었나</h2>
+  <div class="team">
+    <div><img src="ui/assets/avatar_kim.png" alt=""><b>김모란 · PM</b><small>답변 경로 5종, 거부 4종, 골든셋·번복 문항</small></div>
+    <div><img src="ui/assets/avatar_lee.png" alt=""><b>이오리 · 데이터</b><small>VTT·SRT·EML 파서, 상대 날짜 생성기, 읽은 숫자 마스킹</small></div>
+    <div><img src="ui/assets/avatar_park.png" alt=""><b>박미금 · 검색</b><small>청킹 6종·발언 묶기, 자기질의, 참석 관계 권한</small></div>
+    <div><img src="ui/assets/avatar_hong.png" alt=""><b>홍기흥 · 백엔드</b><small>OAuth·step-up, 결정 기록 추출·결정 이력, 조치 도구</small></div>
+    <div><img src="ui/assets/avatar_bot.png" alt=""><b>최강남 · 화면·QA</b><small>도면 작업창 UI, 비교 실험, pytest 64개</small></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 0조 · meetpick · 모든 회사·인물·연락처·데이터는 교육용 가상 데이터입니다 · <a href="https://github.com/codelabai/meetpick">github.com/codelabai/meetpick</a></div></footer>
+</body>
+</html>

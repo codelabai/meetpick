@@ -1,0 +1,12 @@
+*.scan -text
+*.hwpx binary
+*.pptx binary
+*.xlsx binary
+*.hwp binary
+*.docx binary
+*.csv text eol=lf
+*.vtt text eol=lf
+*.srt text eol=lf
+*.eml text eol=lf
+data/manifest.json -text
+data/raw/** -text
