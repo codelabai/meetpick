@@ -9,7 +9,7 @@
   --line: #dfe7ef; --paper: #f5f8fb; --grid: #e6eef5; --cyan: #2c8fc9; --cyan-soft: #e4f2fb; --cyan-l: #9fd3f1;
   --safety: #f26b1d; --safety-d: #d4560f; --safety-soft: #fff0e6; --hazard: #ffc72c;
   --leaf: #1f9d6b; --leaf-soft: #e3f6ee; --amber: #b7800f; --amber-soft: #fdf3dc; --rose: #d64545; --rose-soft: #fdeaea; --violet: #8a5cd1;
-  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --mono: "IBM Plex Mono", "Pretendard Variable", Pretendard, ui-monospace, Consolas, monospace;
   --shadow: 0 2px 14px rgba(14, 42, 71, .07); --shadow-lg: 0 22px 50px -18px rgba(14, 42, 71, .38);
   --gutter: max(20px, calc((100% - 1240px) / 2));
 }

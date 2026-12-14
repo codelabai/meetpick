@@ -9,7 +9,7 @@ borderColor = "#dfe7ef"
 showWidgetBorder = true
 baseRadius = "0.7rem"
 # 본문·제목: 눈누 Pretendard(가변, CDN) — 헤드라인(G마켓 산스, 눈누)·라벨(Oswald)·코드(IBM Plex Mono, 구글)는 @import(ui/mp_kit.py WEB_FONTS)
-font = "Pretendard Variable:https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css, sans-serif"
+font = "Pretendard Variable:https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 headingFont = "Pretendard Variable, sans-serif"
 
 [server]
