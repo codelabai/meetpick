@@ -181,7 +181,7 @@ class MockLLM:
 class RemoteLLM:
     def __init__(self, provider: str, key: str):
         self.provider, self.key = provider, key
-        self.name = "gemini-2.5-flash" if provider == "gemini" else "gpt-4o-mini"
+        self.name = settings.gemini_model if provider == "gemini" else settings.openai_model
 
     def answer(self, question: str, sources: list[str]) -> str:
         prompt = build_prompt(question, sources)
@@ -189,7 +189,7 @@ class RemoteLLM:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.name}:generateContent"
             body = {"system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
                     "contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0}}
-            r = httpx.post(url, params={"key": self.key}, json=body, timeout=30)
+            r = httpx.post(url, headers={"x-goog-api-key": self.key}, json=body, timeout=30)  # 키를 URL 에 넣지 않는다 — 오류 메시지·로그에 URL 이 찍힌다
             r.raise_for_status()
             return r.json()["candidates"][0]["content"]["parts"][0]["text"]
         r = httpx.post("https://api.openai.com/v1/chat/completions", timeout=30,
@@ -199,6 +199,38 @@ class RemoteLLM:
                                           {"role": "user", "content": prompt}]})
         r.raise_for_status()
         return r.json()["choices"][0]["message"]["content"]
+
+
+_SECRET_PATTERNS = [re.compile(r"(?i)([?&]key=)[^&\s'\"]+"), re.compile(r"(?i)(bearer\s+)[\w.\-]+"),
+                    re.compile(r"()\bAIza[\w\-]{20,}"), re.compile(r"()\bAQ\.[\w.\-]{20,}"),
+                    re.compile(r"()\bsk-[\w\-]{16,}")]
+
+
+def redact(text: str) -> str:
+    """API 키처럼 보이는 값을 가린다(쿼리 key=, Bearer 토큰, Gemini AIza·AQ. 키, OpenAI sk- 키)."""
+    for p in _SECRET_PATTERNS:
+        text = p.sub(lambda m: m.group(1) + "***", text)
+    return text
+
+
+def safe_error(e: Exception) -> str:
+    """화면·로그에 남겨도 되는 LLM 오류 요약 — 요청 URL·헤더는 빼고 상태 코드와 제공자 메시지만, 키는 가린다."""
+    if isinstance(e, httpx.HTTPStatusError):
+        try:
+            msg = e.response.json().get("error", {}).get("message", "")
+        except Exception:
+            msg = ""
+        return redact(f"HTTP {e.response.status_code} {e.response.reason_phrase} {msg[:160]}".strip())
+    if isinstance(e, httpx.TimeoutException):
+        return "응답 시간 초과"
+    if isinstance(e, httpx.HTTPError):
+        return f"네트워크 오류({type(e).__name__})"
+    return redact(f"{type(e).__name__}: {e}")[:200]
+
+
+def is_not_found(answer: str) -> bool:
+    """모델이 근거 없음을 글머리표('- 자료에서 확인되지 않습니다.')로 써도 근거 없음으로 본다."""
+    return answer.strip().lstrip("-•* ").startswith(NOT_FOUND)
 
 
 def make_llm():
@@ -211,13 +243,14 @@ def make_llm():
 
 # 비용 계산 (Day004). 단가는 예시 가정값이며 실제 계약 단가로 바꿔서 쓴다.
 PRICE_PER_1M = {"mock-extractive": (0.0, 0.0), "gemini-2.5-flash": (0.30, 2.50), "gpt-4o-mini": (0.15, 0.60)}
+DEFAULT_PRICE = (0.30, 2.50)  # 표에 없는 모델(예: GEMINI_MODEL 로 바꾼 모델)은 이 가정값으로 계산한다
 USD_KRW = 1400
 
 
 def estimate_usage(model: str, prompt: str, answer: str) -> dict:
     tin, tout = max(1, len(prompt) // 2), max(1, len(answer) // 2)  # 한국어는 대략 2글자 = 1토큰
-    pin, pout = PRICE_PER_1M.get(model, (0.30, 2.50))
-    shadow_in, shadow_out = PRICE_PER_1M["gemini-2.5-flash"]
+    pin, pout = PRICE_PER_1M.get(model, DEFAULT_PRICE)
+    shadow_in, shadow_out = PRICE_PER_1M.get(settings.gemini_model, DEFAULT_PRICE)
     cost = (tin * pin + tout * pout) / 1e6 * USD_KRW
     shadow = (tin * shadow_in + tout * shadow_out) / 1e6 * USD_KRW
     return {"input_tokens": tin, "output_tokens": tout, "cost_krw": round(cost, 3),

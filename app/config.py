@@ -29,6 +29,8 @@ def _today() -> dt.date:
 class Settings:
     gemini_key: str = field(default_factory=lambda: _env("GEMINI_API_KEY"))
     openai_key: str = field(default_factory=lambda: _env("OPENAI_API_KEY"))
+    gemini_model: str = field(default_factory=lambda: _env("GEMINI_MODEL", "gemini-3.5-flash-lite"))
+    openai_model: str = field(default_factory=lambda: _env("OPENAI_MODEL", "gpt-4o-mini"))
     redis_url: str = field(default_factory=lambda: _env("REDIS_URL"))
     as_url: str = field(default_factory=lambda: _env("AS_URL", "http://127.0.0.1:8031"))      # 인가 서버
     resource_uri: str = field(default_factory=lambda: _env("RESOURCE_URI", "https://meetpick.local/api"))
