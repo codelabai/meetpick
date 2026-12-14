@@ -25,7 +25,7 @@ meetpick 이 무게를 둔 날은 **Day028(청킹 전략 비교)** 과 **Day029(
 | 016 | Scope challenge·Step-up | 현장소장은 로그인 때 `audit:read` 를 받지 않고, 열람 감사를 열 때 403 힌트로 권한 상승. 다른 사람은 인가 서버가 거절 | `/audit`, 화면 품질·감사 시트 | `test_stepup_audit` `test_stepup_scope_is_issued_only_to_site_head` |
 | 017 | OBO | **해당 없음** — 하위 서비스 호출이 없음 | - | - |
 | 019 | Neo4j·compose healthcheck | **GraphRAG 미채택**(아래 038). compose healthcheck 는 작성 | `docker-compose.yml` | Docker 실행은 미검증 |
-| 020 | Streamlit 채팅 UI | '도면 작업창': 도면 표지 로그인, 공정표 스트립(SVG 간트), 아래 시트 탭(= `st.radio`), 속성 패널·표제란 | `ui/app.py` `ui/meetviz.py` | 화면 캡처 15장 |
+| 020 | Streamlit 채팅 UI | '현장 사무소 결정 보드': 랜딩·현장 출입(로그인), 상단 메뉴(`ss.page` 라우팅), 공정표 스트립(SVG 간트), 속성 패널·표제란, `st.chat_message`·`st.chat_input`, Tailwind 반응형 | `ui/app.py` `ui/mp_*.py` | 화면 캡처 15장 (1440·900·390 폭) |
 | 021 | 백엔드 통합 | 인가 서버 + 리소스 API + 화면을 한 컨테이너에서 자식 프로세스로 기동 | `boot_api()` | 클라우드 배포 |
 | 022 | 인증 실패 6종 | 없음·형식 오류·서명 위조·만료·aud 불일치·iss 불일치 → 401 | `tests/test_api.py` | `test_auth_failures_six` |
 

@@ -1,9 +1,16 @@
 [theme]
 base = "light"
-primaryColor = "#0e2a47"
-backgroundColor = "#fbfdff"
-secondaryBackgroundColor = "#f2f7fb"
+primaryColor = "#f26b1d"
+backgroundColor = "#f5f8fb"
+secondaryBackgroundColor = "#e4f2fb"
 textColor = "#12263b"
+linkColor = "#2c8fc9"
+borderColor = "#dfe7ef"
+showWidgetBorder = true
+baseRadius = "0.7rem"
+# 본문·제목: 눈누 Pretendard(가변, CDN) — 헤드라인(Black Han Sans)·라벨(Oswald)·코드(IBM Plex Mono)는 구글 폰트(@import, ui/mp_kit.py)
+font = "Pretendard Variable:https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css, sans-serif"
+headingFont = "Pretendard Variable, sans-serif"
 
 [server]
 headless = true

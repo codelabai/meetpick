@@ -28,6 +28,9 @@ HERE = Path(__file__).resolve().parent
 PINNED = dt.date(2027, 4, 20)
 PROJECT = "판교 세움바이오 R&D센터 신축공사"
 PRIME = "한결건설"
+# 생성 로직(필드·문구·규칙)을 바꾸면 올린다 — 라이브의 data/live/ 캐시는 이 버전이 다르면 다시 만든다.
+# 올리지 않으면 라이브는 git 미추적 캐시가 재배포 후에도 살아남아 옛 데이터를 계속 서빙한다.
+DATA_VERSION = 2
 
 # 사람 원장: 이름 → (소속, 직책). 회의 메타데이터의 참석자는 이 원장의 이름으로 적는다.
 PEOPLE = {
@@ -570,8 +573,8 @@ Subject: [긴급] 3층 슬래브 타설 일정 재변경 통보
         self.add("GLOSSARY", "현장 용어집", "용어집", self.wk(-6, 0), "glossary/현장용어집.csv", [], ordinal=None)
 
     def save_manifest(self) -> None:
-        manifest = {"company": PRIME, "project": PROJECT, "anchor": self.anchor.isoformat(), "people": PEOPLE,
-                    "documents": self.docs}
+        manifest = {"company": PRIME, "project": PROJECT, "anchor": self.anchor.isoformat(), "data_version": DATA_VERSION,
+                    "people": PEOPLE, "documents": self.docs}
         (self.root / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8",
                                                  newline="\n")
 

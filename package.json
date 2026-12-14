@@ -1,0 +1,12 @@
+{
+  "name": "meetpick-ui",
+  "private": true,
+  "description": "meetpick UI 스타일 빌드 — Tailwind CSS 를 미리 컴파일해 ui/tailwind.css 로 커밋한다(Streamlit Cloud 는 Node 없이 그대로 사용).",
+  "scripts": {
+    "build:css": "tailwindcss -c ui/tailwind.config.js -i ui/tailwind.in.css -o ui/tailwind.css --minify",
+    "watch:css": "tailwindcss -c ui/tailwind.config.js -i ui/tailwind.in.css -o ui/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

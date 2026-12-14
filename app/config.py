@@ -44,17 +44,32 @@ class Settings:
 
     @property
     def data_dir(self) -> Path:
-        """기준일이 고정값이면 커밋된 data/ 를, 아니면 기준일 데이터를 data/live/<기준일>/ 에 만들어 쓴다."""
+        """기준일이 고정값이면 커밋된 data/ 를, 아니면 기준일 데이터를 data/live/<기준일>/ 에 만들어 쓴다.
+
+        캐시는 생성기 버전(DATA_VERSION)이 맞을 때만 재사용한다 — 라이브는 재배포해도 git 미추적 파일이
+        남는 환경이라, 생성 로직을 고치고 버전을 올리지 않으면 옛 데이터가 계속 서빙된다.
+        """
+        global _LIVE_DATA_READY
         if self.today == PINNED:
             return ROOT / "data"
         live = ROOT / "data" / "live" / self.today.isoformat()
-        if not (live / "manifest.json").exists():
+        if not _LIVE_DATA_READY:
             import importlib.util
+            import json
             spec = importlib.util.spec_from_file_location("make_data", ROOT / "data" / "make_data.py")
             mod = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(mod)
-            mod.generate(self.today, live)
+            stamp = live / "manifest.json"
+            try:
+                current = json.loads(stamp.read_text(encoding="utf-8")).get("data_version")
+            except (OSError, ValueError):
+                current = None
+            if current != mod.DATA_VERSION:
+                mod.generate(self.today, live)
+            _LIVE_DATA_READY = True
         return live
 
+
+_LIVE_DATA_READY = False   # 프로세스당 한 번만 live 캐시 버전을 검사한다(버전은 재배포로만 바뀐다)
 
 settings = Settings()
