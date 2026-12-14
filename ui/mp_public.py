@@ -46,7 +46,7 @@ def _hero_card() -> str:
         <span class="mp-dwg">REV 4</span></div>
       <div class="px-5 pb-2 pt-4"><p class="text-[.78rem] font-semibold text-sub">질문</p>
         <p class="mt-1 rounded-xl bg-bp px-4 py-2.5 text-[.95rem] font-bold text-white">"3층 슬래브 타설 언제야?"</p></div>
-      <ul class="space-y-0 px-5 py-3">{rows}</ul>
+      <div class="px-5 py-3"><ul>{rows}</ul></div>
       <div class="grid grid-cols-2 border-t border-line text-[.78rem]">
         <div class="border-r border-line px-4 py-3"><p class="font-semibold text-rose">{icon("xmark")} 의미 검색만 쓰면</p><p class="mt-0.5 text-sub">문장이 가장 비슷한 <b>REV 1(옛 결정)</b>이 1위</p></div>
         <div class="px-4 py-3"><p class="font-semibold text-leaf">{icon("check")} meetpick</p><p class="mt-0.5 text-sub"><b>REV 4</b> + 바뀐 이유 + 근거 번호</p></div></div>

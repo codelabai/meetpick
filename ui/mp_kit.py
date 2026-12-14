@@ -22,7 +22,8 @@ import streamlit as st
 
 UI = Path(__file__).resolve().parent
 ASSETS = UI / "assets"
-WEB_FONTS = ("https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Oswald:wght@500;600;700"
+WEB_FONTS = ("https://cdn.jsdelivr.net/gh/fonts-archive/GmarketSans/GmarketSans.css",
+             "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700"
              "&family=IBM+Plex+Mono:wght@500;600;700&display=swap",
              "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css")
 WEEK = "월화수목금토일"

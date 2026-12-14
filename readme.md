@@ -154,7 +154,7 @@ flowchart LR
 
 ### 화면 디자인 — '현장 사무소 결정 보드'
 청사진 남색 · 안전 주황 · 안전 테이프 노랑 색 체계 위에 도면의 장치(도면 번호 · 개정 표시 REV △ · 개정 이력표 · 표제란 · 공정표 스트립)를 상용 SaaS 레이아웃으로 옮겼습니다.
-Tailwind(미리 컴파일한 `ui/tailwind.css`) · 글꼴 Pretendard(눈누) + Black Han Sans · Oswald · IBM Plex Mono(구글) · 아이콘 Font Awesome · 사진 Unsplash. 데스크톱(1440) · 태블릿(900) · 모바일(390) 폭에서 확인했습니다.
+Tailwind(미리 컴파일한 `ui/tailwind.css`) · 글꼴 Pretendard · G마켓 산스(눈누) + · Oswald · IBM Plex Mono(구글) · 아이콘 Font Awesome · 사진 Unsplash. 데스크톱(1440) · 태블릿(900) · 모바일(390) 폭에서 확인했습니다.
 
 | 화면 | 구성 |
 |---|---|

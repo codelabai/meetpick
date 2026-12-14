@@ -30,7 +30,7 @@
 - **HTML 은 `mp_kit.html()`(= st.html)**. st.html 은 인라인 `<svg>` 와 `data:image/svg+xml` 을 지우므로 **공정표 스트립만 `mp_kit.svg()`(= st.markdown unsafe)** 로 그린다. PNG data URI(아바타)·`<abbr>`·`<sup>`·Font Awesome `<i>` 는 st.html 에서 살아남는다.
 - **위젯 카드**는 HTML 로 감싸지 말고 `st.container(key=...)` → CSS `.st-key-<키>`. 키 접두사: `sec-`(랜딩 전폭 섹션) `pg-`(페이지 셸) `card-`(카드) `acct-`(출입 명부 행) `dec-`(결정 대장 안건). 키의 `.` 은 클래스에서 `-` 로 바뀐다(`in_hong.site` → `.st-key-in_hong-site`).
 - **반응형**: 900px 이하에서 `st.columns` 만 세로로 쌓는다(`[data-testid=stHorizontalBlock]:has(> [data-testid=stColumn])`), 상단 메뉴는 둘째 줄 가로 스크롤, 공정표·표는 가로 스크롤. 상단 메뉴 폭은 감싸는 `stLayoutWrapper` 에 걸어야 한다(기본 `flex: 1 1 128px` 이라 줄어들어 잘린다).
-- **폰트·아이콘·사진**: 본문 Pretendard(눈누, `.streamlit/config.toml` `font`) · 헤드라인 Black Han Sans · 라벨 Oswald · 코드 IBM Plex Mono(구글, `mp_kit.WEB_FONTS`) · Font Awesome 6.5.2 free(이름이 free 세트에 있는지 확인할 것) · 사진 Unsplash(`mp_kit.IMG`, theme.css 히어로·CTA 배경 — 장면을 눈으로 보고 고름).
+- **폰트·아이콘·사진**: 본문 Pretendard(눈누, `.streamlit/config.toml` `font`) · 헤드라인 G마켓 산스 Bold(눈누, jsDelivr fonts-archive — 굵기 300/500/700뿐이라 `.font-display`는 700 고정) · 라벨 Oswald · 코드 IBM Plex Mono(구글, `mp_kit.WEB_FONTS`) · Font Awesome 6.5.2 free(이름이 free 세트에 있는지 확인할 것) · 사진 Unsplash(`mp_kit.IMG`, theme.css 히어로·CTA 배경 — 장면을 눈으로 보고 고름).
 - **파비콘·로고**: `ui/assets/mark.svg`·`favicon.png`·`favicon-32.png`·`apple-touch-icon.png`(index.html 포트폴리오도 사용). 고치려면 `python ui/assets/make_brand.py`.
 - **랜딩 수치**는 로그인 전이라 API 대신 커밋된 `eval/report.json` 을 읽는다 — 평가를 다시 돌려 의미 있는 변화가 생기면 랜딩 숫자도 같이 바뀐다.
 

@@ -130,7 +130,8 @@ button:disabled { opacity: .45; transform: none !important; box-shadow: none !im
   background-size: 48px 48px;
 }
 .mp-hl { color: var(--hazard); position: relative; display: inline-block; }
-.mp-hl::after { content: ""; position: absolute; left: 0; right: 0; bottom: .06em; height: .14em; background: var(--safety); border-radius: 4px; opacity: .9; }
+.mp-hl::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.06em; height: .12em; background: var(--safety); border-radius: 4px; opacity: .9; }
+.font-display, .mp-h2 { font-weight: 700; }
 .st-key-hero-cta { gap: 10px !important; margin: 4px 0 6px; flex-wrap: wrap !important; }
 .st-key-hero-cta button, .st-key-cta-btns button { padding: .75rem 1.5rem; min-height: 3rem; }
 .st-key-hero-cta button p, .st-key-cta-btns button p { font-size: 1rem; font-weight: 750; }

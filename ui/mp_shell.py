@@ -82,4 +82,4 @@ def footer() -> None:
       <div><h5>품질</h5><a href="#proof">골든셋 · Ragas</a><span>유출 탐침 8종</span><span>청킹 6종 실측</span></div>
       <div><h5>보안</h5><span>OAuth 2.1 + PKCE</span><span>OIDC id_token</span><span>step-up 열람 감사</span></div></div>
       <div class="border-t border-white/10"><div class="mx-auto flex max-w-site flex-wrap justify-between gap-2 px-5 py-5 text-[.75rem] text-[#6f8798] md:px-10">
-        <span>© 2027 meetpick · 교육용 가상 서비스</span><span>사진 Unsplash · 아이콘 Font Awesome · 글꼴 Pretendard(눈누) · Google Fonts</span></div></div></footer>''')
+        <span>© 2027 meetpick · 교육용 가상 서비스</span><span>사진 Unsplash · 아이콘 Font Awesome · 글꼴 Pretendard · G마켓 산스(눈누) · Google Fonts</span></div></div></footer>''')

@@ -24,7 +24,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ['"Pretendard Variable"', "Pretendard", "-apple-system", "system-ui", "sans-serif"],
-        display: ['"Black Han Sans"', '"Pretendard Variable"', "sans-serif"],
+        display: ['"Gmarket Sans"', '"Pretendard Variable"', "sans-serif"],
         label: ['"Oswald"', '"Pretendard Variable"', "sans-serif"],
         mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
       },
