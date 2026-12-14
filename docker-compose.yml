@@ -1,6 +1,9 @@
 # docker compose up --build  →  UI http://localhost:8501 , API http://localhost:8030/docs  (미검증: 작성 PC에 Docker 없음)
 x-common: &common
   build: .
+  env_file:
+    - path: .env
+      required: false
   environment:
     AS_URL: http://auth:8031
     REDIS_URL: redis://redis:6379/0

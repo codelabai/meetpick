@@ -318,7 +318,7 @@ run.bat     :: 처음이면 .venv 생성·설치 → 인가 서버 8031 · API 8
 ```
 또는 `streamlit run ui/app.py` 하나만 실행해도 `boot_api()` 가 두 서버를 자식 프로세스로 띄웁니다(Streamlit Cloud 와 같은 방식).
 시연 계정(비밀번호 `demo1234`): `hong.site` 홍기흥 · `kim.pm` 김모란 · `lee.sub` 이오리 · `park.client` 박미금.
-`.env` 에 `GEMINI_API_KEY` 또는 `OPENAI_API_KEY` 를 넣으면 실제 모델로 답합니다(인용 검증 실패 시 모의 답변으로 대체). Docker: `docker compose up --build` (**미검증**: 작성 PC 에 Docker 없음).
+`.env` 에 `OPENAI_API_KEY`(우선) 또는 `GEMINI_API_KEY` 를 넣으면 실제 모델로 답합니다(인용 검증 실패 시 모의 답변으로 대체). Docker: `docker compose up --build` (**미검증**: 작성 PC 에 Docker 없음).
 
 데이터: `python data/make_data.py --anchor 2027-04-20` 이 커밋된 `data/raw`(테스트·평가용)를 다시 만듭니다. 화면은 오늘 날짜로 `data/live/<날짜>/` 를 자동 생성합니다(생성 로직을 바꾸면 `DATA_VERSION` 을 올릴 것).
 

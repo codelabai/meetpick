@@ -2,7 +2,7 @@
 
 - MockLLM: API 키 없이 동작. 검색된 출처에서 질문과 가장 겹치는 문장을 골라 인용과 함께 엮는다(추출형 요약).
   결과가 항상 같아서 테스트·평가·시연이 흔들리지 않는다.
-- RemoteLLM: .env 에 GEMINI_API_KEY 또는 OPENAI_API_KEY 가 있으면 실제 모델을 호출한다.
+- RemoteLLM: .env 에 OPENAI_API_KEY(우선) 또는 GEMINI_API_KEY 가 있으면 실제 모델을 호출한다.
   어떤 모델이든 답변은 policy.verify_citations 를 통과해야 하며, 실패하면 MockLLM 답변으로 대체한다.
 """
 from __future__ import annotations
@@ -202,10 +202,10 @@ class RemoteLLM:
 
 
 def make_llm():
-    if settings.gemini_key:
-        return RemoteLLM("gemini", settings.gemini_key)
     if settings.openai_key:
         return RemoteLLM("openai", settings.openai_key)
+    if settings.gemini_key:
+        return RemoteLLM("gemini", settings.gemini_key)
     return MockLLM()
 
 
