@@ -7,6 +7,7 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.68-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 ![Formats](https://img.shields.io/badge/형식-VTT·SRT·EML·DOCX·PPTX·XLSX·MD·CSV-0e2a47?style=flat-square)
 ![Chunking](https://img.shields.io/badge/청킹-6종%20실측%20비교-f26b1d?style=flat-square)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Tests](https://img.shields.io/badge/pytest-64%20passed-1f9d6b?style=flat-square)
 
 > 가상 건설사 **한결건설**의 '판교 세움바이오 R&D센터 신축공사' 현장에서 열린 회의 기록(회의록 DOCX·화상회의 자막 VTT·현장 녹화 SRT·메일 EML·보고 PPTX)을
@@ -14,6 +15,10 @@
 > **내가 참석한 회의**의 기록만 보여 줍니다. LG CNS AI캠퍼스 「MCP 기반 Agentic AI」 RAG 프로젝트 예시(0조).
 
 **라이브**: https://meetpick.streamlit.app · **포트폴리오**: https://codelabai.github.io/meetpick/ · 모든 회사·인물·연락처·데이터는 교육용 가상 데이터입니다.
+
+![meetpick 랜딩 — 3층 슬래브 개정 이력 카드](docs/images/02_login_bottom.png)
+
+> **최근 업데이트 (2026-12-14)** — 화면을 '현장 사무소 결정 보드'로 전면 개편했습니다: 공개 랜딩 · 현장 출입 게이트 · 상단 메뉴 5개, Tailwind 반응형(데스크톱 1440 · 태블릿 900 · 모바일 390), 헤드라인 G마켓 산스. 라이브 데이터 캐시에 버전 스탬프(`DATA_VERSION`)를 넣어 재배포 때 옛 데이터가 남지 않게 했습니다. 화면 캡처 15장 재촬영.
 
 ## 목차
 1. [프로젝트 개요](#1-프로젝트-개요) · 2. [데모](#2-데모) · 3. [팀 구성과 역할](#3-팀-구성과-역할) · 4. [기술 스택](#4-기술-스택)
@@ -49,7 +54,7 @@
 | 메타 필터 | 조건 질문 hit@1 0.5 → **1.0** |
 | 권한 밖 유출 · 색인 내 개인정보 원문 | **0건 · 0건** (유출 점검 8건 포함) |
 | 테스트 | pytest **64개** 통과 |
-| 응답 시간 | p50 1.3ms · p95 11.1ms (모의 모델, 색인 89청크) |
+| 응답 시간 | p50 1.6ms · p95 12.7ms (모의 모델, 색인 89청크) |
 
 ---
 
@@ -67,11 +72,13 @@
 ### 화면
 | | |
 |---|---|
-| ![현장 출입](docs/images/01_login.png) 현장 출입 게이트 · 출입 명부 | ![결정 이력](docs/images/04_lineage.png) 결정 이력(REV) + 바뀐 이유 |
+| ![랜딩](docs/images/02_login_bottom.png) 랜딩 — 개정 이력 카드 · 지원 형식 8종 | ![현장 출입](docs/images/01_login.png) 현장 출입 게이트 · 출입 명부 |
+| ![상담](docs/images/03_empty.png) 상담 — 공정표 스트립 · 속성 패널 | ![결정 이력](docs/images/04_lineage.png) 결정 이력(REV) + 바뀐 이유 |
 | ![결정 대장](docs/images/05_register.png) 결정 대장 | ![회의·조치](docs/images/06_meetings.png) 회의 타임라인 · 조치 대장 |
 | ![청킹 실험실](docs/images/07_lab.png) 청킹 실험실 (같은 기록, 6가지 자르기) | ![실험 결과](docs/images/08_lab_metrics.png) 골든셋으로 잰 비교 |
 | ![메타 필터](docs/images/12_metafilter.png) 자기질의 → 메타데이터 필터 | ![협력업체](docs/images/14_sub_view.png) 협력업체 시점 (내 조치 · 근거 없음) |
-| ![발주처](docs/images/15_client_view.png) 발주처 시점 (번복 이유) | ![step-up](docs/images/11_stepup_ok.png) 현장소장 열람 감사 (step-up) |
+| ![발주처](docs/images/15_client_view.png) 발주처 시점 (번복 이유) | ![거부](docs/images/13_privacy.png) 거부 정책 (연락처 · 회의록 조작) |
+| ![품질](docs/images/09_quality.png) 품질·감사 — Ragas 게이트 · 내 출입증 | ![step-up](docs/images/11_stepup_ok.png) 현장소장 열람 감사 (step-up) |
 
 ---
 
@@ -93,6 +100,8 @@
 |---|---|---|---|
 | API | FastAPI 0.166 · Pydantic 2 | 의존성 주입으로 scope 검사, SSE·WebSocket 기본 지원 | Flask (비동기·검증 직접 구현) |
 | 화면 | Streamlit 1.68 | Python 만으로 채팅·표·SVG, Cloud 무료 배포 | React (별도 빌드·배포) |
+| 화면 스타일 | Tailwind CSS 3.4 (미리 컴파일해 커밋) + `theme.css` | 반응형 유틸리티를 쓰되 Cloud 에 Node 가 필요 없다. 위젯은 `st.container(key=…)` 클래스로 재단장 | CDN Tailwind (런타임 JIT, 느리고 st.html 이 스크립트를 지움) |
+| 글꼴·아이콘 | Pretendard · G마켓 산스 · Oswald · IBM Plex Mono · Font Awesome 6 Free | 모두 무료 웹폰트·아이콘, 한글 헤드라인 가독성 | 시스템 글꼴 (OS 마다 다르게 보임) |
 | 자막·메일 | 표준 라이브러리(`re`·`email`) | VTT·SRT 는 텍스트 형식, EML 은 `email.policy` 로 헤더·본문 해석 — 의존성 없이 구조를 직접 다룬다 | webvtt-py (NOTE·비공개 블록 처리는 결국 직접) |
 | DOCX·PPTX | zipfile + ElementTree | 머리 표(메타데이터)와 Heading(안건)을 그대로 보존 | python-docx (의존성 추가) |
 | 인증 | 자체 인가 서버 (RS256, PKCE, OIDC) | 소속·직책 클레임, scope 상한, step-up 을 직접 시연 | Keycloak (무겁고 수업 범위 밖) |
@@ -197,6 +206,11 @@ Tailwind(미리 컴파일한 `ui/tailwind.css`) · 글꼴 Pretendard · G마켓 
 - **해결**: 인용 시작 표시부터 끝까지 걷어내고 걷어낸 줄 수를 메타데이터에 남김. 서명(이름·연락처)도 근거에서 뺀다
 - **검증**: `test_eml_headers_and_quote_removal` (6줄 제거)
 
+### 6) 모바일에서 출입 명부가 한 줄에 두세 글자로 찌그러졌다 — 최강남
+- **문제**: 좁은 화면에서도 Streamlit 열(`st.columns`)이 가로로 남아 출입 명부 행이 한 줄에 2~3글자로 줄었다. 상단 메뉴는 기본 `flex: 1 1 128px` 때문에 줄어들어 잘렸고, `theme.css` 주석에 왼쪽 꺾쇠 문자를 쓰자 `st.html` 의 DOMPurify 가 style 태그를 통째로 지웠다
+- **해결**: 900px 이하에서 `st.columns` 만 세로로 쌓고(`:has(> [data-testid=stColumn])`, 버튼 줄은 그대로), 상단 메뉴는 둘째 줄 가로 스크롤 + 폭을 감싸는 `stLayoutWrapper` 에 지정, 공정표·표는 가로 스크롤. CSS 에서 꺾쇠 문자를 없앴다
+- **검증**: Playwright 로 1440 · 900 · 390 폭 확인, `docs/images` 15장 재촬영
+
 ---
 
 ## 8. 설계 결정과 트레이드오프
@@ -209,13 +223,15 @@ Tailwind(미리 컴파일한 `ui/tailwind.css`) · 글꼴 Pretendard · G마켓 
 | 권한 = 참석 관계 | 회의 메타데이터가 곧 권한, 인사 이동이 없다 | 회의 후 공유 범위를 바꾸려면 매니페스트를 고쳐야 한다 |
 | 보이지 않는 회의는 수도 숨김 | '원가회의가 2번 열렸다'는 것도 협력업체에는 정보다 | 화면에 '전체 n건 중'을 쓸 수 없다 |
 | 조건에 맞는 회의가 없으면 필터를 풀지 않음 | 풀면 다른 회의 내용으로 엉뚱하게 답한다 | 조건을 잘못 뽑으면 답을 못 한다 |
+| 라이브 데이터 캐시에 `DATA_VERSION` 스탬프 | Streamlit Cloud 는 재배포해도 git 미추적 캐시(`data/live`)가 남는다 — 버전이 다르면 다시 생성 | 생성 로직을 바꿀 때마다 버전을 올려야 한다 |
+| 랜딩 수치는 `eval/report.json` 에서 | 로그인 전이라 API 를 부를 수 없고, 커밋된 실측값이라 문서와 같은 숫자가 나온다 | 평가를 다시 돌려 커밋해야 랜딩 숫자가 바뀐다 |
 
 ---
 
 ## 9. 테스트 방법과 결과
 
 ```bat
-.venv\Scripts\python -m pytest -q        :: 64 passed (약 6초)
+.venv\Scripts\python -m pytest -q        :: 64 passed (약 11초)
 .venv\Scripts\python -m eval.run_eval    :: 골든셋 + Ragas + 비교 실험 (약 3초) → eval/report.md
 ```
 
@@ -273,7 +289,7 @@ Tailwind(미리 컴파일한 `ui/tailwind.css`) · 글꼴 Pretendard · G마켓 
 | 항목 | 값 |
 |---|---|
 | 색인 | 문서 20종 → 청크 89 · 결정 기록 28 (기동 97ms) |
-| 응답 | p50 1.3ms · p95 11.1ms (모의 모델) |
+| 응답 | p50 1.6ms · p95 12.7ms (모의 모델) |
 | LLM 을 쓰는 답 | 골든셋 답이 있는 16문항 중 9개(검색 경로). 결정 이력·조치·요약은 LLM 없이 기록으로 답한다 |
 | 토큰 | 질문당 입력 약 300 · 출력 약 64 |
 | 비용 (월 3,000건) | gemini-2.5-flash 약 1,049원 · gpt-4o-mini 약 350원 (단가 가정값, 캐시 30% 적중 시 734원 · 245원) |
@@ -304,7 +320,9 @@ run.bat     :: 처음이면 .venv 생성·설치 → 인가 서버 8031 · API 8
 시연 계정(비밀번호 `demo1234`): `hong.site` 홍기흥 · `kim.pm` 김모란 · `lee.sub` 이오리 · `park.client` 박미금.
 `.env` 에 `GEMINI_API_KEY` 또는 `OPENAI_API_KEY` 를 넣으면 실제 모델로 답합니다(인용 검증 실패 시 모의 답변으로 대체). Docker: `docker compose up --build` (**미검증**: 작성 PC 에 Docker 없음).
 
-데이터: `python data/make_data.py --anchor 2027-04-20` 이 커밋된 `data/raw`(테스트·평가용)를 다시 만듭니다. 화면은 오늘 날짜로 `data/live/<날짜>/` 를 자동 생성합니다.
+데이터: `python data/make_data.py --anchor 2027-04-20` 이 커밋된 `data/raw`(테스트·평가용)를 다시 만듭니다. 화면은 오늘 날짜로 `data/live/<날짜>/` 를 자동 생성합니다(생성 로직을 바꾸면 `DATA_VERSION` 을 올릴 것).
+
+화면 스타일: `ui/tailwind.css` 는 미리 컴파일되어 있어 실행에 Node 가 필요 없습니다. `ui/*.py` 의 Tailwind 클래스를 바꿨을 때만 `npm install` → `npm run build:css` 로 다시 만듭니다.
 
 ---
 
@@ -323,6 +341,9 @@ meetpick/
 ├─ eval/                   golden · calibration · run_eval · compare · ragas_lite   (최강남 · 김모란)
 ├─ tests/                  64개                                                    (최강남)
 ├─ ui/                     app.py · mp_client · mp_kit · mp_shell · mp_public · mp_work · theme.css · tailwind.css · assets  (최강남)
+├─ package.json            Tailwind CSS 빌드(npm run build:css) — 실행에는 불필요            (최강남)
+├─ .streamlit/config.toml  테마 색 · 본문 글꼴(Pretendard)
+├─ index.html              GitHub Pages 포트폴리오
 └─ docs/                   00~06 · images
 ```
 
@@ -345,7 +366,7 @@ meetpick/
 - **이오리**: 자동 자막이 번호를 한글로 적는다는 걸 데이터를 만들면서 알았다. 마스킹 검사기도 같은 눈을 가져야 같이 놓치지 않는다
 - **박미금**: 청킹 6종을 같은 검색으로 재 보니 '의미 경계'가 가장 나빴다. 회의는 의미가 아니라 안건으로 나뉜다
 - **홍기흥**: 권한을 회의 메타데이터에서 꺼내니 권한 표가 사라졌다. 대신 '보이지 않는 회의의 개수'까지 숨겨야 한다는 걸 화면 검수에서 찾았다
-- **최강남**: 머리말이 이긴다고 생각했는데 실측은 무승부였다. 동점이 RRF 순서로 갈리던 것을 고친 뒤에야 비교가 공정해졌다
+- **최강남**: 머리말이 이긴다고 생각했는데 실측은 무승부였다. 동점이 RRF 순서로 갈리던 것을 고친 뒤에야 비교가 공정해졌다. 화면 개편에서는 데스크톱만 보고 넘겼던 모바일 깨짐을 390 폭 캡처로 처음 알았다
 
 ---
 
