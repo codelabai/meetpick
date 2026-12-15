@@ -26,6 +26,7 @@ from .answer.tools import actions as list_actions
 from .config import ROOT, settings
 from .domain import SUBJECTS, parse_filter, subject_name
 from .ingest.index import STRATEGIES, KnowledgeIndex
+from .search import pgstore
 from .search.retriever import search
 from .security.aserver import USERS, principal
 from .security.ratelimit import TokenBucket
@@ -50,6 +51,7 @@ bucket = TokenBucket(settings.bucket_capacity, settings.bucket_refill_per_sec)
 async def lifespan(app: FastAPI):
     t = time.perf_counter()
     index = await KnowledgeIndex().build_async()
+    await asyncio.to_thread(pgstore.attach, index, settings.database_url)   # DATABASE_URL 이 없거나 실패하면 메모리 모드
     state.service = RagService(index)
     state.variants = {"agenda": index}
     state.index_ms = round((time.perf_counter() - t) * 1000)
@@ -135,7 +137,8 @@ def health():
     ix = s.index if s else None
     return {"status": "ok" if s else "starting", "chunks": len(ix.chunks) if ix else 0, "docs": len(ix.docs) if ix else 0,
             "records": len(ix.records) if ix else 0, "model": s.llm.name if s else None,  # 공개 헬스 체크: 색인 규모만(내용·목록 없음)
-            "memory": s.store.backend if s else None, "embedder": ix.embedder.name if ix else None,
+            "memory": s.store.backend if s else None, "vector": "pgvector" if ix is not None and ix.pg else "memory",
+            "embedder": ix.embedder.name if ix else None,
             "strategy": ix.strategy if ix else None, "index_ms": state.index_ms, "build": _build_sig(),
             "today": settings.today.isoformat(), "anchor": ix.anchor if ix else None}
 

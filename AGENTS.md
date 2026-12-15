@@ -11,6 +11,11 @@
 - 린트: `.venv/Scripts/python -m pyflakes ui/ app/ eval/ tests/`
 - `.venv` 가 없으면: `py -3.11 -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt pyflakes`
 
+## 선택 DB (없으면 메모리 모드)
+
+- `DATABASE_URL`(Neon 등 Postgres+pgvector): 기동 때 청크 벡터를 `meetpick_chunks` 에 싱크(DROP+CREATE)하고 벡터 유사도를 SQL 로 계산(`app/search/pgstore.py`). 권한·메타 필터와 BM25 는 애플리케이션에 남긴다(유출 방지). `/health` 의 `vector` 가 pgvector/memory. 실제 Neon 왕복은 미검증 — SQL·폴백은 `tests/test_pgstore.py` 가 가짜 연결로 검증.
+- `REDIS_URL`(Upstash 은 `rediss://`): 대화·캐시. 테스트는 conftest 가 두 URL 을 비워 항상 메모리 모드.
+
 ## 계정 (비밀번호 전부 demo1234)
 
 - `hong.site` 홍기흥(원청 현장소장 — 전체 + [비공개: 소장] + step-up 열람 감사) · `kim.pm` 김모란(원청 공무 대리) · `lee.sub` 이오리(협력업체 다온골조, 회의 11건) · `park.client` 박미금(발주처 세움바이오, 회의 4건)

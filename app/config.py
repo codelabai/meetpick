@@ -32,6 +32,7 @@ class Settings:
     gemini_model: str = field(default_factory=lambda: _env("GEMINI_MODEL", "gemini-3.5-flash-lite"))
     openai_model: str = field(default_factory=lambda: _env("OPENAI_MODEL", "gpt-4o-mini"))
     redis_url: str = field(default_factory=lambda: _env("REDIS_URL"))
+    database_url: str = field(default_factory=lambda: _env("DATABASE_URL"))   # PostgreSQL+pgvector (비우면 메모리)
     as_url: str = field(default_factory=lambda: _env("AS_URL", "http://127.0.0.1:8031"))      # 인가 서버
     resource_uri: str = field(default_factory=lambda: _env("RESOURCE_URI", "https://meetpick.local/api"))
     # 기준일. 화면·API 는 실제 오늘, 테스트·평가는 MEET_TODAY=2027-04-20 으로 고정한다.

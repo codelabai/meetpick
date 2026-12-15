@@ -20,8 +20,8 @@ meetpick 이 무게를 둔 날은 **Day028(청킹 전략 비교)** 과 **Day029(
 | 011 | PRM (RFC 9728) | `/.well-known/oauth-protected-resource`, 401 `WWW-Authenticate: resource_metadata=` | `app/main.py` | `test_prm_discovery_chain` |
 | 012 | Resource Indicator (RFC 8707) | `resource=` → access_token `aud`, 미등록 리소스 `invalid_target` | `aserver.py` | `test_authorize_rejections` |
 | 013 | Confused Deputy 차단 | 다른 API용 토큰·id_token 을 access_token 자리에 넣기 거절, 소속을 바꾼 위조 토큰 거절 | `tokens.py` `oidc.py` | `test_auth_failures_six` |
-| 014 | PostgreSQL + pgvector | **미적용(단순화)** — 인메모리 색인. 회의 메타데이터와 벡터를 한 청크에 함께 두는 구조는 같다 | `Chunk` | - |
-| 015 | Redis 대화·캐시 | 대화 기록 30분 TTL(안건·회의 ID 포함 → 멀티턴), (사용자, 질문) 답변 캐시. URL 없거나 연결 실패면 메모리 | `app/answer/memory.py` | `test_cache_is_per_user` |
+| 014 | PostgreSQL + pgvector | **선택 적용** — `DATABASE_URL` 을 설정하면 기동 때 청크 벡터를 pgvector 에 싱크하고 벡터 유사도를 SQL cosine 거리(`<=>`)로 계산. 권한·메타 필터는 애플리케이션에 남겨 정보 유출을 막고, 비우거나 실패하면 메모리(파이썬) 계산 | `app/search/pgstore.py` `retriever.search()` | `test_pgvector_search_matches_memory` |
+| 015 | Redis 대화·캐시 | 대화 기록 30분 TTL(안건·회의 ID 포함 → 멀티턴), (사용자, 질문) 답변 캐시. URL 없거나 연결 실패면 메모리. Upstash(TLS `rediss://`) 지원 | `app/answer/memory.py` | `test_cache_is_per_user` |
 | 016 | Scope challenge·Step-up | 현장소장은 로그인 때 `audit:read` 를 받지 않고, 열람 감사를 열 때 403 힌트로 권한 상승. 다른 사람은 인가 서버가 거절 | `/audit`, 화면 품질·감사 시트 | `test_stepup_audit` `test_stepup_scope_is_issued_only_to_site_head` |
 | 017 | OBO | **해당 없음** — 하위 서비스 호출이 없음 | - | - |
 | 019 | Neo4j·compose healthcheck | **GraphRAG 미채택**(아래 038). compose healthcheck 는 작성 | `docker-compose.yml` | Docker 실행은 미검증 |

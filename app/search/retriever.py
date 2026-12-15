@@ -13,6 +13,7 @@ from dataclasses import dataclass
 
 from ..domain import MetaFilter, Principal, find_subjects
 from ..ingest.index import Chunk, KnowledgeIndex
+from . import pgstore
 from .embedding import cosine
 from .textutil import bigrams, words
 
@@ -83,7 +84,12 @@ def search(index: KnowledgeIndex, query: str, p: Principal, k: int = 4, candidat
         return {"hits": [], "candidates": [], "before_rerank": [], **base}
     qv = index.embedder.embed(query)
     bm = sorted(((index.bm25.score(query, i), i) for i in scoped), reverse=True)
-    vs = sorted(((cosine(qv, index.chunks[i].vector), i) for i in scoped), reverse=True)
+    # 벡터 다리: pgvector 가 붙어 있으면 유사도를 SQL(cosine 거리)로 계산하고, 없거나 쿼리가 실패하면 파이썬으로 계산한다
+    sims = pgstore.vector_scores(index.pg, qv, [index.chunks[i].chunk_id for i in scoped]) if index.pg is not None else None
+    if sims is not None:
+        vs = sorted(((sims.get(index.chunks[i].chunk_id, 0.0), i) for i in scoped), reverse=True)
+    else:
+        vs = sorted(((cosine(qv, index.chunks[i].vector), i) for i in scoped), reverse=True)
     bm_rank = {i: r for r, (s, i) in enumerate(bm[:candidates], 1) if s > 0}
     vec_rank = {i: r for r, (_, i) in enumerate(vs[:candidates], 1)}
     vec_sim = {i: s for s, i in vs}

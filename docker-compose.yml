@@ -7,11 +7,17 @@ x-common: &common
   environment:
     AS_URL: http://auth:8031
     REDIS_URL: redis://redis:6379/0
+    DATABASE_URL: postgresql://meetpick:meetpick@pg:5432/meetpick
 
 services:
   redis:
     image: redis:7-alpine
     healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 10 }
+
+  pg:
+    image: pgvector/pgvector:pg16
+    environment: { POSTGRES_USER: meetpick, POSTGRES_PASSWORD: meetpick, POSTGRES_DB: meetpick }
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U meetpick"], interval: 5s, retries: 10 }
 
   auth:
     <<: *common
@@ -26,6 +32,7 @@ services:
     ports: ["8030:8030"]
     depends_on:
       redis: { condition: service_healthy }
+      pg: { condition: service_healthy }
       auth: { condition: service_healthy }
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8030/health')"]

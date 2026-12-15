@@ -184,6 +184,7 @@ class KnowledgeIndex:
         self.people: dict[str, tuple[str, str]] = {}
         self.anchor = ""
         self.bm25: BM25 | None = None
+        self.pg = None   # pgvector 연결 풀(pgstore.attach 가 붙인다). None 이면 벡터 유사도를 파이썬으로 계산
 
     # ------------------------------------------------------------ 메타데이터 → 공개 범위
     def _access(self, m: dict) -> Access:
