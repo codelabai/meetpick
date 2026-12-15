@@ -244,6 +244,7 @@ button:disabled { opacity: .45; transform: none !important; box-shadow: none !im
 
 /* 공정표 스트립 */
 .mp-strip { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px 10px; box-shadow: var(--shadow); }
+[data-testid="stMarkdownContainer"]:has(.mp-strip) { margin-bottom: 0 !important; }  /* 스트립은 st.markdown(SVG) 이라 Streamlit 기본 -1rem 아래 여백이 페이지 셸 간격 1rem 을 지워 아래 줄과 붙는다 */
 .mp-strip-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 6px; }
 .mp-strip-h b { color: var(--bp); font-size: .92rem; margin-left: 8px; }
 .mp-strip-sub { display: block; font-size: .74rem; color: var(--muted); margin-top: 2px; }
@@ -443,3 +444,19 @@ abbr.term { text-decoration: underline dotted var(--cyan); text-underline-offset
   .st-key-logo button p { font-size: 1.1rem !important; }
   .mp-stamp { display: none; }
 }
+
+[data-testid="stElementContainer"]:has(#totop-js) { display: none; }
+/* ---------- 맨 위로 — 안전 테이프 + 개정 삼각형 ---------- */
+.mp-top { appearance: none; -webkit-appearance: none; margin: 0; font: inherit; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; white-space: nowrap; transition: transform .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease; padding: 3px; border: 0; border-radius: 6px; background: repeating-linear-gradient(-45deg, #ffc72c 0 7px, #12263b 7px 14px); }
+.mp-top-in { display: inline-flex; align-items: center; gap: .6rem; padding: .45rem .85rem .45rem .55rem; border-radius: 4px; background: #0a1f36; color: #fff; }
+.mp-top-tri { display: inline-flex; width: 26px; height: 23px; align-items: flex-end; justify-content: center; padding-bottom: 3px; background: #f26b1d; color: #fff;
+  font-size: .6rem; clip-path: polygon(50% 0, 100% 100%, 0 100%); transition: transform .2s ease; }
+.mp-top-tx { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.mp-top-tx small { font-family: Oswald, "Pretendard Variable", sans-serif; font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: #ffc72c; }
+.mp-top-tx b { font-family: "Pretendard Variable", sans-serif; font-size: .84rem; font-weight: 700; }
+.mp-top:hover { animation: mp-top-tape .6s linear infinite; transform: translateY(-2px); }
+.mp-top:hover .mp-top-tri { transform: translateY(-2px); }
+@keyframes mp-top-tape { to { background-position: 19.8px 0; } }
+.mp-top:focus-visible { outline: 2px solid #ffc72c; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .mp-top, .mp-top * { animation: none !important; transition: none !important; } }
+@media (max-width: 900px) { .mp-top { margin-left: auto; } }
