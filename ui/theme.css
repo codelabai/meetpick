@@ -85,6 +85,7 @@ button:disabled { opacity: .45; transform: none !important; box-shadow: none !im
 .st-key-logo button:hover { background: transparent !important; }
 .st-key-logo button::before { content: ""; width: 36px; height: 36px; flex: none; background-size: contain; background-repeat: no-repeat; }
 .st-key-logo button p { font-size: 1.3rem !important; font-weight: 900 !important; color: var(--bp); letter-spacing: -.03em; }
+.st-key-logo button p::after { content: "RAG"; display: inline-block; margin-left: 7px; padding: 3px 6px 2px; border-radius: 4px; vertical-align: 3px; font-size: .6rem; font-weight: 800; letter-spacing: .14em; line-height: 1; font-family: var(--mono); background: var(--safety); color: #fff; }
 .mp-mark { display: inline-block; flex: none; background-size: contain; background-repeat: no-repeat; }
 [data-testid="stLayoutWrapper"]:has(> .st-key-mp-nav) { flex: 0 1 auto !important; min-width: 0 !important; width: auto !important; }
 .st-key-mp-nav { gap: 2px !important; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; width: auto !important; }

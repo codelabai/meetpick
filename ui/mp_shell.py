@@ -14,7 +14,7 @@ from mp_kit import avatar_img, esc, html, icon, pill
 
 def brand_html(dark: bool = False) -> str:
     return (f'<span class="inline-flex items-center gap-2.5"><span class="mp-mark h-9 w-9"></span><span class="leading-none">'
-            f'<b class="block text-[1.25rem] font-black tracking-tight {"text-white" if dark else "text-bp"}">meet<i class="not-italic text-safety">pick</i></b>'
+            f'<b class="block text-[1.25rem] font-black tracking-tight {"text-white" if dark else "text-bp"}">meet<i class="not-italic text-safety">pick</i><span class="ml-1.5 rounded bg-safety px-1.5 py-0.5 align-middle font-mono text-[.6rem] font-extrabold tracking-[.14em] text-white">RAG</span></b>'
             f'<small class="mt-1 block font-label text-[.6rem] font-semibold tracking-[.22em] {"text-cyan-light" if dark else "text-sub"}">SITE DECISION RECORD</small></span></span>')
 
 
