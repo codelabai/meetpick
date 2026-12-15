@@ -41,7 +41,8 @@ def connect(url: str, connect_timeout: int = 8):
         import psycopg
         from psycopg_pool import ConnectionPool
         psycopg.connect(url, connect_timeout=connect_timeout).close()
-        return ConnectionPool(url, min_size=1, max_size=4, timeout=5,
+        # check: 꺼낼 때마다 연결을 검사해 끊긴 것(Neon 유휴 정지)은 새로 연다 — 없으면 끊긴 연결을 받은 질문이 메모리로 내려간다
+        return ConnectionPool(url, min_size=1, max_size=4, timeout=5, open=True, check=ConnectionPool.check_connection,
                               kwargs={"connect_timeout": connect_timeout, "autocommit": True})
     except Exception as e:   # psycopg 미설치·주소 오타·DB 다운 모두 메모리 모드로 — 서버가 멈추면 안 된다
         log.warning(json.dumps({"event": "pg_unavailable", "error": type(e).__name__}))

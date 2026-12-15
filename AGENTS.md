@@ -6,7 +6,7 @@
 ## 실행 · 검증
 
 - 실행: `run.bat` 또는 `streamlit run ui/app.py` — 인가 서버(:8031)·API(:8030)는 화면이 자동으로 띄운다(boot_api, `app/` 코드 해시가 바뀌면 재기동).
-- 테스트: `PYTHONUTF8=1 .venv/Scripts/python -m pytest tests/ -q` (64개, 약 10초)
+- 테스트: `PYTHONUTF8=1 .venv/Scripts/python -m pytest tests/ -q` (77개, 약 20초 — pgserver 가 있으면 pgvector 풀의 끊김 복구도 실제 서버로 검사)
 - 평가: `PYTHONUTF8=1 .venv/Scripts/python -m eval.run_eval` (골든 25 · Ragas 4지표 게이트 0.85 · 유출 탐침 8). 다시 돌리면 `eval/report.*` 의 시간 수치만 바뀐다 — 의미 있는 변화가 없으면 커밋하지 말고 되돌릴 것.
 - 린트: `.venv/Scripts/python -m pyflakes ui/ app/ eval/ tests/`
 - `.venv` 가 없으면: `py -3.11 -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt pyflakes`

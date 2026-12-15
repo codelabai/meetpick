@@ -149,3 +149,23 @@ def test_pg_query_failure_falls_back_to_memory(pg_index, P):
     pg_index.pg.conn.fail_query = True   # 쿼리 시점에 DB 가 끊긴 상황
     after = search(pg_index, q, P["hong"], k=4)
     assert [h.chunk.chunk_id for h in after["hits"]] == [h.chunk.chunk_id for h in before["hits"]]
+
+
+def test_pool_recovers_after_server_drops_connections(index, tmp_path):
+    """Neon 이 유휴 컴퓨트를 멈추며 연결을 끊어도 풀이 끊긴 연결을 새로 열어 pgvector 점수를 낸다(메모리로 내려가지 않는다).
+
+    pgserver(내장 PostgreSQL)가 설치된 환경에서만 실제 서버로 검사한다."""
+    import psycopg
+    pgserver = pytest.importorskip("pgserver")
+    srv = pgserver.get_server(tmp_path / "pg", cleanup_mode="stop")
+    uri = srv.get_uri()
+    pool = pgstore.connect(uri)
+    try:
+        assert pool is not None and pgstore.sync(pool, index.chunks) == len(index.chunks)
+        ids = [c.chunk_id for c in index.chunks[:3]]
+        with psycopg.connect(uri, autocommit=True) as c:
+            c.execute("SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE pid <> pg_backend_pid() AND datname = current_database()")
+        scores = pgstore.vector_scores(pool, index.chunks[0].vector, ids)
+        assert scores is not None and set(scores) == set(ids)
+    finally:
+        pool.close()
