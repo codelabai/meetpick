@@ -256,18 +256,21 @@ def login() -> None:
                       <div class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">{can}{cannot}</div></div></div>''')
                     if st.button("출입", key=f"in_{p['username']}", type="primary", icon=":material/login:"):
                         ss.login_err = do_login(p["username"], DEMO_PASSWORD)
-            html(f'<p class="mt-2 text-[.86rem] font-bold text-bp">{icon("key", "mr-1.5")}계정으로 로그인 '
-                 '<span class="text-[.76rem] font-medium text-sub">· OAuth 2.1 인가 코드 + PKCE</span></p>')
-            with st.form("login"):
-                u = st.text_input("아이디", placeholder="kim.pm")
-                pw = st.text_input("비밀번호", type="password")
-                if st.form_submit_button("로그인", type="primary", width="stretch"):
-                    ss.login_err = do_login(u.strip(), pw)
-                    st.rerun()
+            # 시연 모드에서는 명부(시연 계정)가 주된 입구라 폼은 접어 두고, 상용 모드(DEMO_LOGIN=0)에서는 폼이 유일한 입구라 펼친다
+            if not DEMO:
+                html(f'<p class="mt-2 text-[.86rem] font-bold text-bp">{icon("key", "mr-1.5")}계정으로 로그인 '
+                     '<span class="text-[.76rem] font-medium text-sub">· OAuth 2.1 인가 코드 + PKCE</span></p>')
+            with st.expander("계정으로 로그인 · OAuth 2.1 인가 코드 + PKCE", icon=":material/key:", expanded=bool(ss.get("login_err"))) if DEMO else st.container():  # 실패하면 다시 시도하게 펼친다
+                with st.form("login"):
+                    u = st.text_input("아이디", placeholder="kim.pm")
+                    pw = st.text_input("비밀번호", type="password")
+                    if st.form_submit_button("로그인", type="primary", width="stretch"):
+                        ss.login_err = do_login(u.strip(), pw)
+                        st.rerun()
+                html(f'<p class="text-[.74rem] leading-5 text-sub">{icon("circle-info", "mr-1")}로그인 {LOCK_HINT} · '
+                     '열람 감사 같은 민감한 권한은 비밀번호를 다시 입력해야 10분간 열려요'
+                     + (' · 상용 화면에는 위 출입 명부가 없어요(DEMO_LOGIN=0)' if DEMO else '') + '</p>')
             if ss.get("login_err"):
                 st.error(ss.login_err)
-            html(f'<p class="text-[.74rem] leading-5 text-sub">{icon("circle-info", "mr-1")}로그인 {LOCK_HINT} · '
-                 '열람 감사 같은 민감한 권한은 비밀번호를 다시 입력해야 10분간 열려요'
-                 + (' · 상용 화면에는 위 출입 명부가 없어요(DEMO_LOGIN=0)' if DEMO else '') + '</p>')
             html('<p class="mt-1 text-[.74rem] leading-5 text-muted">데모 방식: 운영에서는 브라우저가 인가 서버 로그인 페이지로 이동하고 화면은 비밀번호를 보지 못해요. '
                  'Streamlit Cloud 는 외부 포트가 하나뿐이라 화면 서버가 PKCE 흐름을 대신 수행합니다.</p>')

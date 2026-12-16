@@ -224,6 +224,7 @@ button:disabled { opacity: .45; transform: none !important; box-shadow: none !im
   display: inline-flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; }
 .st-key-card-register { gap: 12px !important; }
 .st-key-card-register [data-testid="stForm"], [class*="st-key-pg-quality"] [data-testid="stForm"] { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 8px; background: #fff; }
+.st-key-card-register [data-testid="stExpander"] [data-testid="stForm"] { border: 0; padding: 0; background: transparent; }
 [class*="st-key-acct-"] { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 14px 16px; transition: all .18s; gap: 12px !important; position: relative; flex-wrap: nowrap !important; }
 [class*="st-key-acct-"]:hover { border-color: var(--cyan); box-shadow: var(--shadow); }
 [class*="st-key-acct-"]::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 0 4px 4px 0; background: var(--bp); }
