@@ -28,7 +28,7 @@
 
 ## UI 디자인 시스템 (2026-12-14 전면 개편 — '현장 사무소 결정 보드')
 
-- **구조**: `ui/app.py`(부팅·라우터) → `mp_shell.topbar()`(전 페이지 공통 상단바) → `mp_public`(랜딩·현장 출입) / `mp_work`(상담+속성 패널 · 결정 대장 · 회의·조치 · 청킹 실험실 · 품질·감사). 부품은 `mp_kit`, 세션·OAuth·이동(`go()`)·step-up 은 `mp_client`.
+- **구조**: `ui/app.py`(부팅·라우터) → `mp_shell.topbar()`(전 페이지 공통 상단바) → `mp_public`(랜딩·현장 출입) / `mp_work`(상담+속성 패널 · 결정 대장 · 회의·조치 · 청킹 실험실 · 품질·감사). 부품은 `mp_kit`, 세션·OAuth·이동(`go()`)·step-up 은 `mp_client`. 랜딩은 소개형 `footer()`, 현장 출입은 짧은 화면에 맞춘 `footer(compact=True)`를 쓰고 CSS가 남는 세로 공간을 채워 푸터를 아래에 붙인다.
 - **이동**: `ss.page` 하나. 공개 `landing`·`login`, 로그인 후 `mp_client.PAGES` 의 키(`chat`·`decisions`·`meetings`·`lab`·`quality`).
 - **세션 기본값은 매 실행 `init_session()`** 으로 채운다 — 모듈 import 시점에 채우면 두 번째 브라우저 세션부터 키가 없어 화면이 죽는다.
 - **Tailwind**: `ui/tailwind.css` 는 미리 컴파일해 커밋한다(Streamlit Cloud 에 Node 불필요). ui/*.py 의 클래스를 바꾸면 `npm install` 후 `npm run build:css`. preflight 는 꺼져 있고 테마 색(bp·safety·hazard·cyan·leaf·rose…)은 `ui/tailwind.config.js`. 클래스는 완전한 문자열로 쓸 것(f"bg-{tone}" 금지 — `mp_kit.TONE` 같은 맵 사용).

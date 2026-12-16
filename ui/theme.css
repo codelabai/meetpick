@@ -462,3 +462,19 @@ abbr.term { text-decoration: underline dotted var(--cyan); text-underline-offset
 .mp-top:focus-visible { outline: 2px solid #ffc72c; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .mp-top, .mp-top * { animation: none !important; transition: none !important; } }
 @media (max-width: 900px) { .mp-top { margin-left: auto; } }
+
+/* 현장 출입은 짧은 화면이라 남는 세로 공간을 콘텐츠가 나눠 갖고, 간결한 푸터가 아래에서 닫는다 */
+[data-testid="stMainBlockContainer"]:has(.st-key-pg-login) > [data-testid="stVerticalBlock"] { min-height: 100vh; }
+[data-testid="stMainBlockContainer"]:has(.st-key-pg-login) [data-testid="stLayoutWrapper"]:has(> .st-key-pg-login) {
+  flex: 1 0 auto; display: flex; flex-direction: column;
+}
+[data-testid="stMainBlockContainer"]:has(.st-key-pg-login) [data-testid="stLayoutWrapper"]:has(> .st-key-pg-login) > .st-key-pg-login { margin-block: auto; }
+.mp-footer-compact { position: relative; }
+.mp-footer-compact::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
+  background: repeating-linear-gradient(-45deg, var(--hazard) 0 10px, var(--bp) 10px 20px); }
+.mp-foot-notes { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 18px; color: #a9bdd0; font-size: .8rem; font-weight: 650; }
+.mp-foot-notes span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.mp-foot-notes i { color: var(--hazard); font-size: .78rem; }
+@media (max-width: 900px) {
+  .mp-footer-compact .mp-top { margin-left: 0; }
+}

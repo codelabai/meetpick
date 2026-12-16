@@ -73,7 +73,17 @@ def status_footer(h: dict, me: dict, today: dt.date) -> None:
       <span class="ml-auto">© 한결건설(가상) · meetpick · 교육용 가상 데이터</span></div>''')
 
 
-def footer() -> None:
+def footer(compact: bool = False) -> None:
+    """랜딩은 소개형 푸터, 현장 출입은 짧은 화면에 맞춘 간결한 푸터를 둔다."""
+    if compact:
+        html(f'''<footer class="mp-footer mp-footer-compact"><div class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-5 px-5 py-6 md:px-10">
+          <div>{brand_html(True)}</div>
+          <div class="mp-foot-notes"><span>{icon("shield-halved")}OAuth 2.1 + PKCE</span>
+            <span>{icon("users")}참석자·소속 회사 기준 열람</span><span>{icon("helmet-safety")}교육용 가상 현장 데이터</span></div>{totop()}</div>
+          <div class="border-t border-white/10"><div class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-2 px-5 pb-5 pt-4 text-[.75rem] text-[#6f8798] md:px-10">
+            <span>© 2027 meetpick · 한결건설 판교 세움바이오 R&amp;D센터 신축공사 현장(가상)</span>
+            <span>사진 Unsplash · 아이콘 Font Awesome · 교육용 가상 서비스</span></div></div></footer>''')
+        return
     html(f'''<footer class="mp-footer"><div class="mx-auto grid max-w-site gap-8 px-5 py-12 md:grid-cols-[2fr_1fr_1fr_1fr] md:px-10">
       <div>{brand_html(True)}<p class="mt-4 text-[.8rem] leading-6 text-[#8fa6ba]">한결건설 판교 세움바이오 R&amp;D센터 신축공사 현장(가상)<br>
         현장 회의록 결정사항 RAG 챗봇 · LG CNS AI캠퍼스 「MCP 기반 Agentic AI」 RAG 프로젝트 예시<br>

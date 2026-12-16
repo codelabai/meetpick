@@ -274,3 +274,5 @@ def login() -> None:
                 st.error(ss.login_err)
             html('<p class="mt-1 text-[.74rem] leading-5 text-muted">데모 방식: 운영에서는 브라우저가 인가 서버 로그인 페이지로 이동하고 화면은 비밀번호를 보지 못해요. '
                  'Streamlit Cloud 는 외부 포트가 하나뿐이라 화면 서버가 PKCE 흐름을 대신 수행합니다.</p>')
+
+    footer(compact=True)
