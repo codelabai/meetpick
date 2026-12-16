@@ -6,7 +6,7 @@
 ## 실행 · 검증
 
 - 실행: `run.bat` 또는 `streamlit run ui/app.py` — 인가 서버(:8031)·API(:8030)는 화면이 자동으로 띄운다(boot_api, `app/` 코드 해시가 바뀌면 재기동).
-- 테스트: `PYTHONUTF8=1 .venv/Scripts/python -m pytest tests/ -q` (77개, 약 20초 — pgserver 가 있으면 pgvector 풀의 끊김 복구도 실제 서버로 검사)
+- 테스트: `PYTHONUTF8=1 .venv/Scripts/python -m pytest tests/ -q` (82개, 약 20초 — pgserver 가 있으면 pgvector 풀의 끊김 복구도 실제 서버로 검사)
 - 평가: `PYTHONUTF8=1 .venv/Scripts/python -m eval.run_eval` (골든 25 · Ragas 4지표 게이트 0.85 · 유출 탐침 8). 다시 돌리면 `eval/report.*` 의 시간 수치만 바뀐다 — 의미 있는 변화가 없으면 커밋하지 말고 되돌릴 것.
 - 린트: `.venv/Scripts/python -m pyflakes ui/ app/ eval/ tests/`
 - `.venv` 가 없으면: `py -3.11 -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt pyflakes`
@@ -19,6 +19,7 @@
 ## 계정 (비밀번호 전부 demo1234)
 
 - `hong.site` 홍기흥(원청 현장소장 — 전체 + [비공개: 소장] + step-up 열람 감사) · `kim.pm` 김모란(원청 공무 대리) · `lee.sub` 이오리(협력업체 다온골조, 회의 11건) · `park.client` 박미금(발주처 세움바이오, 회의 4건)
+- 로그인: 아이디·비밀번호 폼(scope 를 비워 요청 → 인가 서버가 역할별 기본 scope). 시연 계정 목록은 `DEMO_LOGIN=1`(기본)일 때만, 연속 5회 실패 시 5분 잠금(`aserver.FAILS`), 계정별 솔트(`CREDENTIALS`), `audit:read` step-up 은 비밀번호 재입력 + 10분 토큰(만료되면 화면이 기본 토큰으로 복귀), 로그인 감사는 `state_dir/auth_audit.jsonl`(기본 data/state, 테스트는 임시 폴더).
 
 ## 데이터
 

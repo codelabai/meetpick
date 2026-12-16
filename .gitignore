@@ -8,3 +8,4 @@ data/live/
 .api_boot.log
 _tmp/
 node_modules/
+data/state/

@@ -8,7 +8,7 @@
 ![Formats](https://img.shields.io/badge/형식-VTT·SRT·EML·DOCX·PPTX·XLSX·MD·CSV-0e2a47?style=flat-square)
 ![Chunking](https://img.shields.io/badge/청킹-6종%20실측%20비교-f26b1d?style=flat-square)
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Tests](https://img.shields.io/badge/pytest-64%20passed-1f9d6b?style=flat-square)
+![Tests](https://img.shields.io/badge/pytest-82%20passed-1f9d6b?style=flat-square)
 
 > 가상 건설사 **한결건설**의 '판교 세움바이오 R&D센터 신축공사' 현장에서 열린 회의 기록(회의록 DOCX·화상회의 자막 VTT·현장 녹화 SRT·메일 EML·보고 PPTX)을
 > 찾아 답하는 챗봇입니다. 같은 안건이 여러 회의에서 다시 정해지면 **개정 이력(REV)으로 이어서 지금 유효한 결정**을 답하고,
@@ -60,6 +60,8 @@
 
 ## 2. 데모
 
+로그인은 아이디·비밀번호(OAuth 2.1 인가 코드 + PKCE)입니다. 시연 모드(기본, `DEMO_LOGIN=1`)에서는 로그인 화면의 출입 명부 4명으로 바로 들어갈 수 있고, `DEMO_LOGIN=0` 이면 로그인 폼만 보입니다. 연속 5회 실패하면 5분 잠기고, `audit:read` 권한 상승은 비밀번호를 다시 입력해야 10분간 열립니다.
+
 ### 같은 질문, 다른 출입증
 | 질문 | 홍기흥 (원청 현장소장) | 김모란 (원청 공무 대리) | 이오리 (협력업체 다온골조) | 박미금 (발주처 세움바이오) |
 |---|---|---|---|---|
@@ -90,7 +92,7 @@
 | **이오리** | 데이터 엔지니어 | 수집·파싱 | **VTT·SRT·EML 파서**(NOTE 메타데이터·화자 태그·인용 제거), 상대 날짜 데이터 생성기, 음성 숫자 마스킹 | `app/ingest/parsers.py` `masking.py` `data/` |
 | **박미금** | 검색 엔지니어 | 청킹·검색·권한 | **청킹 6종 + 안건 단위 발언 묶기**, 자기질의 메타데이터 필터, 참석 관계 기반 권한 | `app/ingest/chunking.py` `app/domain.py` `app/search/` |
 | **홍기흥** | 백엔드 엔지니어 | API·인증 | 소속·직책 클레임 OAuth 2.1+PKCE+OIDC, audit:read step-up, **결정 기록 추출·결정 이력**, 조치 도구 | `app/main.py` `app/security/` `app/ingest/index.py` `app/answer/tools.py` |
-| **최강남** | 프론트엔드 · QA | 화면·평가 | '현장 사무소 결정 보드' UI(랜딩·공정표 스트립·개정 이력표·표제란·반응형), 청킹·메타필터·번복 비교 실험, pytest 64개 | `ui/` `eval/` `tests/` |
+| **최강남** | 프론트엔드 · QA | 화면·평가 | '현장 사무소 결정 보드' UI(랜딩·공정표 스트립·개정 이력표·표제란·반응형), 청킹·메타필터·번복 비교 실험, pytest 82개 | `ui/` `eval/` `tests/` |
 
 ---
 
@@ -232,7 +234,7 @@ Tailwind(미리 컴파일한 `ui/tailwind.css`) · 글꼴 Pretendard · G마켓 
 ## 9. 테스트 방법과 결과
 
 ```bat
-.venv\Scripts\python -m pytest -q        :: 64 passed (약 11초)
+.venv\Scripts\python -m pytest -q        :: 82 passed (약 20초, pgserver 없으면 81 passed + 1 skipped)
 .venv\Scripts\python -m eval.run_eval    :: 골든셋 + Ragas + 비교 실험 (약 3초) → eval/report.md
 ```
 
@@ -242,7 +244,7 @@ Tailwind(미리 컴파일한 `ui/tailwind.css`) · 글꼴 Pretendard · G마켓 
 | `test_search.py` | 9 | 참석 관계 권한·조치 행 상속·자기질의 해석·필터 검색·결정 이력·보류·주기 안건 |
 | `test_answer.py` | 14 | 경로 5종·멀티턴(안건·회의 지시어)·거부 4종·인용 숫자 검사·사용자별 캐시 |
 | `test_api.py` | 15 | 인증 실패 6종·PRM·step-up·회의 타임라인·결정 대장·청킹 미리보기·전체 규모 비공개·SSE·WebSocket·토큰 버킷 |
-| `test_oauth.py` | 7 | PKCE·코드 재사용·OIDC nonce/aud·scope 상한 |
+| `test_oauth.py` | 12 | PKCE·코드 재사용·OIDC nonce/aud·scope 상한, 로그인 잠금·실패 횟수 초기화·계정별 솔트·기본 scope·step-up 10분 토큰과 감사 기록 |
 | `test_eval.py` | 2 | 골든셋 25/25·게이트·유출 0·번복 오답 0·메타 필터 효과 |
 
 ### 비교 실험 (실측)
@@ -280,6 +282,8 @@ Tailwind(미리 컴파일한 `ui/tailwind.css`) · 글꼴 Pretendard · G마켓 
 | LLM08 벡터·임베딩 약점 | **권한 필터를 검색 전에** — 점수·개수로 존재가 새지 않게, /me 도 전체 규모를 주지 않는다 |
 | LLM09 잘못된 정보 | 근거 없음은 거부 + 문의처, 숫자가 출처와 다르면 검증 실패, 번복된 결정은 현재처럼 답하지 않는다 |
 | LLM10 무제한 소비 | 사용자별 토큰 버킷(10회 + 초당 0.5) |
+| 무차별 대입·계정 탈취 | 계정별 솔트 PBKDF2, 연속 5회 실패 시 5분 잠금(429 + Retry-After), 없는 아이디도 같은 시간 해시 | `test_lockout_after_repeated_failures` |
+| 열어 둔 화면에서 민감 권한 사용 | `audit:read` 권한 상승은 비밀번호 재입력 + 10분 토큰, 로그인·실패·잠금·권한 상승 감사 기록 | `test_step_up_token_is_short_lived_and_audited` |
 
 인증: OAuth 2.1 인가 코드 + PKCE(S256) · 코드 1회용 60초 · redirect_uri 정확히 일치 · RS256 · aud(RFC 8707)·iss 검증 · OIDC nonce · PRM(RFC 9728) · 403 insufficient_scope 챌린지.
 
@@ -340,7 +344,7 @@ meetpick/
 │  └─ main.py              리소스 API                                              (홍기흥)
 ├─ data/make_data.py       상대 날짜 회의 데이터 생성기 → raw/ 20개 파일 · manifest.json    (이오리)
 ├─ eval/                   golden · calibration · run_eval · compare · ragas_lite   (최강남 · 김모란)
-├─ tests/                  64개                                                    (최강남)
+├─ tests/                  82개                                                    (최강남)
 ├─ ui/                     app.py · mp_client · mp_kit · mp_shell · mp_public · mp_work · theme.css · tailwind.css · assets  (최강남)
 ├─ package.json            Tailwind CSS 빌드(npm run build:css) — 실행에는 불필요            (최강남)
 ├─ .streamlit/config.toml  테마 색 · 본문 글꼴(Pretendard)
@@ -358,6 +362,7 @@ meetpick/
 - 골든셋의 청킹 비교 대상은 16문항으로 작습니다 — 0.062 차이는 문항 1개입니다
 - 모의 모델은 추출형이라 Faithfulness 가 1.0 입니다. 실제 모델 점수는 키를 넣고 다시 재야 합니다
 - Docker·Redis·PostgreSQL 은 작성 PC 에 없어 **미검증**입니다(코드는 Redis·pgvector 가 없거나 실패하면 메모리로 동작). Neon·Upstash 실제 인스턴스 왕복도 미검증입니다
+- 로그인은 과정 범위(Day009~017)까지 상용 구조로 만들었습니다. 2단계 인증·사내 SSO·접속기록 보관 기준은 **미구현**이고 잠금 상태는 프로세스 메모리입니다 → `docs/06_배포.md` '상용 전환 체크리스트 — 로그인·접근 통제'
 
 ---
 

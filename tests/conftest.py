@@ -1,10 +1,12 @@
 import os
+import tempfile
 
 # 테스트는 항상 모의 LLM 으로 — 환경에 키가 있어도 실제 모델을 부르지 않는다(결과가 결정적이어야 한다).
 # load_dotenv 는 이미 있는 환경 변수를 덮지 않으므로, app 을 import 하기 전에 빈 값으로 고정한다.
 for _k in ("OPENAI_API_KEY", "GEMINI_API_KEY", "DATABASE_URL", "REDIS_URL"):
     os.environ[_k] = ""   # 외부 서비스(Postgres·Redis)도 비운다 — 실제 DB 가 .env 에 있어도 테스트는 메모리 모드로 결정적이어야 한다
 
+os.environ["STATE_DIR"] = tempfile.mkdtemp(prefix="auth-test-")  # 로그인 감사 기록을 저장소 data/state 에 남기지 않게
 os.environ.setdefault("MEET_TODAY", "2027-04-20")  # 기준일 고정 — 커밋된 data/raw(기준일 2027-04-20)를 쓴다. app import 전에 정한다
 
 from urllib.parse import parse_qs, urlparse

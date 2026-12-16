@@ -12,7 +12,7 @@ import re
 import pandas as pd
 import streamlit as st
 
-from mp_client import QUICK, api, clear_history, get, glossary, persona, report, ss, step_up, stream_chat
+from mp_client import DEMO, DEMO_PASSWORD, QUICK, api, clear_history, get, glossary, persona, report, ss, step_up, stream_chat
 from mp_kit import (ASSETS, ROUTE_LABEL, TYPE_STYLE, esc, fmt_chip, gantt, html, icon, kpis, legend, pill, rev_table,
                     status_chip, svg, title_block)
 from mp_shell import flash, page_head, status_footer
@@ -408,16 +408,35 @@ def audit_view() -> None:
         if not act.empty:
             act["last_active"] = pd.to_datetime(act["last_active"], unit="s").dt.strftime("%m-%d %H:%M:%S")
             st.dataframe(act, hide_index=True, width="stretch")
+        auth_table(d.get("auth", []))
     elif r.status_code == 403:
         need = r.json()["detail"].get("scope") or "audit:read"
         html(f"<div class='mp-refuse'><div class='ttl'>{icon('lock')}권한이 더 필요해요 · 403 insufficient_scope</div>"
              f"<p>필요한 scope: <code>{esc(need)}</code></p><p class='mp-muted break-all'>WWW-Authenticate: "
              f"{esc(r.headers.get('www-authenticate', ''))[:150]}…</p></div>")
-        if st.button("권한 상승 요청 (step-up)", key="stepup", type="primary", icon=":material/key:"):
-            if err := step_up(need):
-                st.error(err)
+        extra = " ".join(sorted(set(need.split()) - set(ss.oauth["scope"].split()))) or need   # 이번에 더 받는 scope
+        with st.form("stepup"):
+            pw = st.text_input(f"비밀번호 다시 입력 — {extra} 권한 상승(10분 유효)", type="password",
+                               placeholder=f"시연 모드 비밀번호 {DEMO_PASSWORD}" if DEMO else "")
+            sent = st.form_submit_button(f"권한 상승 ({extra})", type="primary", icon=":material/key:")
+        if sent and (err := step_up(need, pw)):
+            st.error(err)
     else:
         st.error(f"열람 감사 조회 실패 ({r.status_code})")
+
+
+AUTH_EVENT = {"login": "로그인", "step_up": "권한 상승", "login_failed": "실패", "login_locked": "잠금 중 시도"}
+
+
+def auth_table(rows: list[dict]) -> None:
+    """인가 서버가 남긴 로그인·권한 상승 기록(비밀번호·토큰은 남기지 않는다)."""
+    html("<p class='mt-3 text-[.86rem] font-bold text-bp'>로그인 · 권한 상승 기록 <span class='text-[.74rem] font-medium text-sub'>· 인가 서버</span></p>")
+    if not rows:
+        html("<p class='text-[.8rem] text-sub'>아직 기록이 없어요.</p>")
+        return
+    st.dataframe(pd.DataFrame([{"시각": x["ts"], "아이디": x["user"], "이벤트": AUTH_EVENT.get(x["event"], x["event"]),
+                                "내용": x.get("scope", "") + (" 이번 실패로 잠김" if x.get("locked") else "")} for x in rows[:60]]),
+                 hide_index=True, width="stretch")
 
 
 # ======================================================================= 라우터

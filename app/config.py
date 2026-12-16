@@ -38,6 +38,11 @@ class Settings:
     # 기준일. 화면·API 는 실제 오늘, 테스트·평가는 MEET_TODAY=2027-04-20 으로 고정한다.
     # 회의 데이터는 기준일 기준 상대 날짜라 '지난주 회의'가 언제 열어도 실제 회의를 가리킨다.
     today: dt.date = field(default_factory=_today)
+    # 로그인 보호(Day010 제한 · Day016 step-up) — 연속 실패가 이만큼이면 그 아이디를 잠근다. 시연 비밀번호는 환경 변수로 바꾼다.
+    login_max_fails: int = field(default_factory=lambda: int(_env("LOGIN_MAX_FAILS", "5")))
+    login_lock_sec: int = field(default_factory=lambda: int(_env("LOGIN_LOCK_SEC", "300")))
+    demo_password: str = field(default_factory=lambda: _env("DEMO_PASSWORD", "demo1234"))
+    state_dir: Path = field(default_factory=lambda: Path(_env("STATE_DIR") or ROOT / "data" / "state"))  # 로그인 감사 기록(git 무시)
     bucket_capacity: int = 10
     bucket_refill_per_sec: float = 0.5
     top_k: int = 4

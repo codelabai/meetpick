@@ -28,6 +28,7 @@ from .domain import SUBJECTS, parse_filter, subject_name
 from .ingest.index import STRATEGIES, KnowledgeIndex
 from .search import pgstore
 from .search.retriever import search
+from .security import authlog
 from .security.aserver import USERS, principal
 from .security.ratelimit import TokenBucket
 from .security.tokens import TokenError, User, verify
@@ -306,7 +307,8 @@ def audit(user: User = Depends(require("audit:read")), s: RagService = Depends(s
     reach = [{"user": u, "name": rec["name"], "org": rec["org"], "role": rec["role"],
               "meetings": len(ix.meetings(principal(u))), "chunks": sum(c.visible_to(principal(u)) for c in ix.chunks)}
              for u, rec in USERS.items()]
-    return {"auditor": user.username, "reach": reach, "activity": s.store.all_activity(), "cache": s.cache.stats()}
+    return {"auditor": user.username, "reach": reach, "activity": s.store.all_activity(), "cache": s.cache.stats(),
+            "auth": authlog.recent()}  # 로그인·권한 상승 기록(인가 서버가 남긴 파일)
 
 
 @app.get("/history")

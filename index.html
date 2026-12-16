@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>meetpick — 현장 회의록 결정사항 챗봇 | 0조 포트폴리오</title>
-<meta name="description" content="건설 현장 회의 기록 RAG 챗봇. 결정 이력(REV)으로 지금 유효한 결정, 자기질의 메타데이터 필터, 청킹 6종 실측 비교, 회의 참석 관계 기반 권한, VTT·SRT·EML 파서, 읽은 숫자 마스킹. 골든셋 25/25, 번복 오답률 0, 유출 0건, pytest 64개.">
+<meta name="description" content="건설 현장 회의 기록 RAG 챗봇. 결정 이력(REV)으로 지금 유효한 결정, 자기질의 메타데이터 필터, 청킹 6종 실측 비교, 회의 참석 관계 기반 권한, VTT·SRT·EML 파서, 읽은 숫자 마스킹. 골든셋 25/25, 번복 오답률 0, 유출 0건, pytest 82개.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="meetpick — 회의는 끝나도 결정은 바뀐다">
 <meta property="og:description" content="건설 현장 회의 기록에서 지금 유효한 결정을 근거와 함께 답하는 RAG 챗봇 (LG CNS AI캠퍼스 RAG 프로젝트 예시, 0조)">
@@ -221,7 +221,7 @@ footer a{color:#fff}
   <div class="cards">
     <div class="card"><span class="tag">RAGAS</span><h3>1.0 · 0.98 · 0.986 · 1.0</h3><p>faithfulness · answer relevancy · context precision · context recall (모의 모델 — 실제 LLM 연결 시 다시 측정)</p></div>
     <div class="card"><span class="tag o">GOLDEN</span><h3>25/25</h3><p>정상 8 · 메타필터 4 · 결정이력 4(옛 결정을 첫 줄에 쓰면 실패) · 조치 2 · 권한 3 · 근거없음 2 · 정책 2</p></div>
-    <div class="card"><span class="tag y">LEAK</span><h3>0건 · pytest 64개</h3><p>유출 탐침 8종(회의 안 비공개 블록·소장 안건·읽은 번호 포함), 색인 내 개인정보 원문 0건, 응답 p50 1.6ms · p95 12.7ms(모의 모델)</p></div>
+    <div class="card"><span class="tag y">LEAK</span><h3>0건 · pytest 82개</h3><p>유출 탐침 8종(회의 안 비공개 블록·소장 안건·읽은 번호 포함), 색인 내 개인정보 원문 0건, 응답 p50 1.6ms · p95 12.7ms(모의 모델)</p></div>
   </div>
 </div></section>
 
@@ -265,7 +265,7 @@ footer a{color:#fff}
     <div><img src="ui/assets/avatar_lee.png" alt=""><b>이오리 · 데이터</b><small>VTT·SRT·EML 파서, 상대 날짜 생성기, 읽은 숫자 마스킹</small></div>
     <div><img src="ui/assets/avatar_park.png" alt=""><b>박미금 · 검색</b><small>청킹 6종·발언 묶기, 자기질의, 참석 관계 권한</small></div>
     <div><img src="ui/assets/avatar_hong.png" alt=""><b>홍기흥 · 백엔드</b><small>OAuth·step-up, 결정 기록 추출·결정 이력, 조치 도구</small></div>
-    <div><img src="ui/assets/avatar_bot.png" alt=""><b>최강남 · 화면·QA</b><small>현장 사무소 결정 보드 UI(랜딩·반응형), 비교 실험, pytest 64개</small></div>
+    <div><img src="ui/assets/avatar_bot.png" alt=""><b>최강남 · 화면·QA</b><small>현장 사무소 결정 보드 UI(랜딩·반응형), 비교 실험, pytest 82개</small></div>
   </div>
 </div></section>
 

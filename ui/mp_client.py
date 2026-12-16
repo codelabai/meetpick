@@ -17,6 +17,10 @@ REDIRECT_URI = "http://localhost:8501/callback"       # 인가 서버에 등록�
 CLIENT_ID = "meetpick-ui"
 RESOURCE = os.getenv("RESOURCE_URI", "https://meetpick.local/api")
 BASE_SCOPE = "openid kb:read"
+# 시연 모드: 켜면 출입 화면에 시연 계정(출입 명부) 목록이 보인다. 상용 구조를 보려면 DEMO_LOGIN=0 — 아이디·비밀번호 폼만 남는다
+DEMO = os.getenv("DEMO_LOGIN", "1") != "0"
+DEMO_PASSWORD = os.getenv("DEMO_PASSWORD", "demo1234")
+LOCK_HINT = "5회 연속 실패 시 5분 잠금"
 
 PERSONAS = [
     {"username": "hong.site", "avatar": "hong", "name": "홍기흥", "org": "한결건설", "role": "현장소장", "kind": "prime",
@@ -63,7 +67,7 @@ ss = st.session_state
 def init_session() -> None:
     """매 실행 맨 앞에서 부른다 — 모듈은 프로세스당 한 번만 import 되므로 import 시점에 채우면 두 번째 세션부터 비어 있다."""
     for k, v in {"page": "landing", "token": None, "user": None, "oauth": None, "messages": [], "last": None, "pending": None,
-                 "glossary": None, "audit_try": False, "flash": None, "login_err": None}.items():
+                 "glossary": None, "audit_try": False, "flash": None, "login_err": None, "base": None}.items():
         ss.setdefault(k, v)
 
 
@@ -73,8 +77,21 @@ def go(page: str) -> None:
 
 
 def api(method: str, path: str, **kw) -> httpx.Response:
+    """Bearer 토큰을 붙여 API 를 부른다. 권한 상승 토큰(10분)이 끝나 401 이 오면 로그인 때 받은 기본 토큰으로 돌아가 한 번 더 부르고,
+    기본 토큰까지 만료됐으면 출입 화면으로 돌아간다."""
     headers = {"Authorization": f"Bearer {ss.token}"} if ss.token else {}
-    return httpx.request(method, f"{API}{path}", headers=headers, timeout=60, **kw)
+    r = httpx.request(method, f"{API}{path}", headers=headers, timeout=60, **kw)
+    if r.status_code == 401 and ss.token and ss.base:
+        ss.token, ss.oauth = ss.base
+        ss.base = None
+        st.toast("권한 상승(10분)이 끝나 기본 권한으로 돌아왔어요", icon=":material/lock_clock:")
+        return api(method, path, **kw)
+    if r.status_code == 401 and ss.token:
+        ss.login_err = "출입이 만료됐어요. 다시 로그인해 주세요."
+        ss.token = ss.user = ss.oauth = None
+        _reset_session()
+        go("login")
+    return r
 
 
 def get(path: str, default=None):
@@ -123,7 +140,7 @@ def oauth_login(username: str, password: str, scope: str) -> dict:
         "username": username, "password": password})
     if r.status_code != 302:
         d = r.json().get("detail", {})
-        raise PermissionError(f"{d.get('error')}: {d.get('error_description')}" if isinstance(d, dict) else str(d))
+        raise PermissionError(d.get("error_description") or d.get("error") if isinstance(d, dict) else str(d))
     loc = httpx.URL(r.headers["location"])
     if loc.params.get("state") != state:
         raise PermissionError("state 불일치 — CSRF 가능성으로 중단")
@@ -146,14 +163,17 @@ def oauth_login(username: str, password: str, scope: str) -> dict:
 
 def _reset_session() -> None:
     """사용자별로 달라지는 화면 상태를 모두 비운다 — 용어집도 '볼 수 있는 청크'에서 오므로 사용자가 바뀌면 다시 받는다."""
-    ss.messages, ss.last, ss.pending, ss.glossary, ss.audit_try = [], None, None, None, False
+    ss.messages, ss.last, ss.pending, ss.glossary, ss.audit_try, ss.base = [], None, None, None, False, None
 
 
-def do_login(username: str, scope: str = BASE_SCOPE, password: str = "demo1234") -> str | None:
-    """성공하면 상담 화면으로 이동(rerun), 실패하면 오류 문구를 돌려준다."""
+def login(username: str, password: str) -> str | None:
+    """로그인: scope 를 비워 인가받으면 인가 서버가 직책별 기본 로그인 scope 를 준다(화면이 사용자의 직책을 미리 알 필요가 없다).
+    시연 명부의 출입 버튼도 시연 비밀번호로 이 경로를 그대로 탄다. 성공하면 상담 화면으로 이동(rerun), 실패하면 오류 문구."""
+    if not username or not password:
+        return "아이디와 비밀번호를 입력하세요"
     try:
-        res = oauth_login(username, password, scope)
-    except (PermissionError, httpx.HTTPError) as e:
+        res = oauth_login(username, password, "")
+    except (PermissionError, httpx.HTTPError, KeyError) as e:
         return f"로그인 실패 — {e}"
     ss.token, ss.user, ss.oauth = res["token"], res["user"], {"steps": res["steps"], "scope": res["scope"]}
     _reset_session()
@@ -163,12 +183,14 @@ def do_login(username: str, scope: str = BASE_SCOPE, password: str = "demo1234")
     return None
 
 
-def step_up(scope_needed: str) -> str | None:
-    """403 insufficient_scope 힌트로 더 넓은 scope 를 다시 요청한다(Day016). 성공하면 rerun, 실패하면 오류 문구."""
+def step_up(scope_needed: str, password: str) -> str | None:
+    """권한 상승(Day016): 비밀번호를 다시 입력받아 403 힌트의 scope 를 더한 토큰을 새로 받는다. 이 토큰은 10분만 유효하다.
+    로그인해 둔 화면을 다른 사람이 쓰더라도 민감 권한은 받지 못한다. 성공하면 rerun, 실패하면 오류 문구."""
     try:
-        res = oauth_login(ss.user["username"], "demo1234", " ".join(sorted(set(scope_needed.split()) | set(BASE_SCOPE.split()))))
+        res = oauth_login(ss.user["username"], password, " ".join(sorted(set(scope_needed.split()) | set(BASE_SCOPE.split()))))
     except (PermissionError, httpx.HTTPError) as e:
-        return f"인가 서버가 거절했어요 — {e}. (현장소장이 아니라 scope 상한 밖이에요)"
+        return f"권한 상승 실패 — {e}"
+    ss.base = ss.base or (ss.token, ss.oauth)   # 10분이 지나면 이 기본 토큰으로 돌아간다
     ss.token, ss.oauth = res["token"], {"steps": res["steps"], "scope": res["scope"]}
     st.rerun()
     return None

@@ -44,6 +44,7 @@ def test_stepup_audit(client, auth):
     ok = client.get("/audit", headers=auth("hong.site", "openid kb:read audit:read")).json()
     reach = {x["user"]: x["meetings"] for x in ok["reach"]}
     assert reach["hong.site"] > reach["lee.sub"] > reach["park.client"] and any(a["user"] == "lee.sub" for a in ok["activity"])
+    assert isinstance(ok["auth"], list)   # 인가 서버가 남긴 로그인·권한 상승 기록도 함께 본다
 
 
 def test_meetings_timeline_hides_unattended(client, auth):
