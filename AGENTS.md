@@ -9,7 +9,7 @@
 - 테스트: `PYTHONUTF8=1 .venv/Scripts/python -m pytest tests/ -q` (82개, 약 20초 — pgserver 가 있으면 pgvector 풀의 끊김 복구도 실제 서버로 검사)
 - 평가: `PYTHONUTF8=1 .venv/Scripts/python -m eval.run_eval` (골든 25 · Ragas 4지표 게이트 0.85 · 유출 탐침 8). 다시 돌리면 `eval/report.*` 의 시간 수치만 바뀐다 — 의미 있는 변화가 없으면 커밋하지 말고 되돌릴 것.
 - 린트: `.venv/Scripts/python -m pyflakes ui/ app/ eval/ tests/`
-- `.venv` 가 없으면: `py -3.11 -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt pyflakes`
+- `.venv` 가 없으면: `py -3.15 -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt pyflakes`
 
 ## 선택 DB (없으면 메모리 모드)
 

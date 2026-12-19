@@ -2,7 +2,7 @@
 
 # meetpick — 현장 회의록 결정사항 챗봇
 
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.15.3-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.166-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.68-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 ![Formats](https://img.shields.io/badge/형식-VTT·SRT·EML·DOCX·PPTX·XLSX·MD·CSV-0e2a47?style=flat-square)

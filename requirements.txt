@@ -1,4 +1,4 @@
-# meetpick dependencies (Python 3.11, versions verified 2026-12)
+# meetpick dependencies (Python 3.15.3)
 fastapi==0.166.0
 starlette==1.10.0
 uvicorn[standard]==0.56.0

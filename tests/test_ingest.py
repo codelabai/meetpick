@@ -2,6 +2,7 @@
 import datetime as dt
 import importlib.util
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 
@@ -103,12 +104,29 @@ def test_data_dates_are_relative_to_anchor(tmp_path):
     assert {d.doc_id for d in ix.docs.values()} == {d.doc_id for d in KnowledgeIndex().build().docs.values()}
 
 
+def _assert_raw_matches(expected, generated):
+    """압축 방식이 달라도 파일 목록과 문서 내부 내용은 같아야 한다."""
+    def files(root):
+        return {p.relative_to(root) for p in root.rglob("*") if p.is_file()}
+
+    paths = files(expected)
+    assert paths == files(generated)
+    for path in sorted(paths):
+        left, right = expected / path, generated / path
+        if path.suffix.lower() not in {".docx", ".xlsx", ".pptx", ".hwpx"}:
+            assert left.read_bytes() == right.read_bytes(), path
+            continue
+        with ZipFile(left) as a, ZipFile(right) as b:
+            assert a.namelist() == b.namelist(), path
+            for x, y in zip(a.infolist(), b.infolist(), strict=True):
+                assert a.read(x) == b.read(y), (path, x.filename)
+
+
 def test_committed_raw_matches_generator(tmp_path):
-    """data/raw 는 기준일 2027-04-20 으로 생성기를 돌린 결과와 바이트까지 같다(손으로 고친 데이터가 없다)."""
+    """기준일로 재생성한 원본 데이터와 저장소의 내용을 대조한다."""
     spec = importlib.util.spec_from_file_location("make_data", ROOT / "data" / "make_data.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     out = mod.generate(dt.date(2027, 4, 20), tmp_path)
-    for f in (out / "raw").rglob("*.*"):
-        assert f.read_bytes() == (RAW / f.relative_to(out / "raw")).read_bytes(), f.name
-    assert Path(out / "manifest.json").read_text(encoding="utf-8") == (ROOT / "data" / "manifest.json").read_text(encoding="utf-8")
+    _assert_raw_matches(RAW, out / "raw")
+    assert (out / "manifest.json").read_bytes() == (ROOT / "data" / "manifest.json").read_bytes()
